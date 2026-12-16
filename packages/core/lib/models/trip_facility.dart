@@ -14,7 +14,7 @@ class TripFacility {
     return TripFacility(
       id: json['id'] as String,
       tripId: json['trip_id'] as String,
-      name: json['name'] as String,
+      name: json['label'] as String,
       icon: json['icon'] as String?,
       isIncluded: json['is_included'] as bool? ?? true,
     );
@@ -30,7 +30,7 @@ class TripFacility {
     return <String, dynamic>{
       'id': id,
       'trip_id': tripId,
-      'name': name,
+      'label': name,
       'icon': icon,
       'is_included': isIncluded,
     };

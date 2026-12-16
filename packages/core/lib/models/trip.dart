@@ -48,8 +48,8 @@ class Trip {
       highlights: json['highlights'] == null ? const <String>[] : List<String>.unmodifiable(json['highlights'] as List<dynamic>),
       inclusions: json['inclusions'] == null ? const <String>[] : List<String>.unmodifiable(json['inclusions'] as List<dynamic>),
       exclusions: json['exclusions'] == null ? const <String>[] : List<String>.unmodifiable(json['exclusions'] as List<dynamic>),
-      ratingAvg: json['rating_avg'] == null ? 0.0 : (json['rating_avg'] as num).toDouble(),
-      ratingCount: json['rating_count'] == null ? 0 : (json['rating_count'] as num).toInt(),
+      ratingAvg: json['avg_rating'] == null ? 0.0 : (json['avg_rating'] as num).toDouble(),
+      ratingCount: json['review_count'] == null ? 0 : (json['review_count'] as num).toInt(),
       createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at'] as String),
       updatedAt: json['updated_at'] == null ? null : DateTime.parse(json['updated_at'] as String),
     );
@@ -98,8 +98,8 @@ class Trip {
       'highlights': highlights,
       'inclusions': inclusions,
       'exclusions': exclusions,
-      'rating_avg': ratingAvg,
-      'rating_count': ratingCount,
+      'avg_rating': ratingAvg,
+      'review_count': ratingCount,
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
     };

@@ -15,7 +15,7 @@ class ReviewResponse {
       id: json['id'] as String,
       reviewId: json['review_id'] as String,
       organizerId: json['organizer_id'] as String,
-      response: json['response'] as String,
+      response: json['response_text'] as String,
       createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at'] as String),
     );
   }
@@ -31,7 +31,7 @@ class ReviewResponse {
       'id': id,
       'review_id': reviewId,
       'organizer_id': organizerId,
-      'response': response,
+      'response_text': response,
       'created_at': createdAt?.toIso8601String(),
     };
   }

@@ -9,3 +9,7 @@ export 'profile/profile_repository.dart';
 export 'providers.dart';
 export 'services/supabase_service.dart';
 export 'validation/validators.dart';
+export 'traveler/account_repositories.dart';
+export 'traveler/booking_summary.dart';
+export 'traveler/trip_repository.dart';
+export 'traveler/wishlist_repository.dart';

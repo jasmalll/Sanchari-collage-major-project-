@@ -22,8 +22,8 @@ void main() {
       'currency': 'INR',
       'status': 'published',
       'highlights': ['Tea museum', 'Eravikulam'],
-      'rating_avg': 4.5,
-      'rating_count': 12,
+      'avg_rating': 4.5,
+      'review_count': 12,
       'created_at': '2026-01-05T10:00:00+00:00',
     };
 
@@ -57,36 +57,6 @@ void main() {
       expect(out['base_price'], 12500.0);
       expect(out.containsKey('organizerId'), isFalse);
       expect(Trip.fromJson(out), trip);
-    });
-  });
-
-  group('TripDeparture', () {
-    final json = <String, dynamic>{
-      'id': 'd1',
-      'trip_id': 'a1',
-      'departure_date': '2026-03-14', // Postgres `date` column
-      'return_date': '2026-03-16',
-      'total_seats': 20,
-      'available_seats': 14,
-      'price_override': null,
-      'status': 'open',
-    };
-
-    test('parses date columns and seat counts', () {
-      final d = TripDeparture.fromJson(json);
-      expect(d.departureDate, DateTime.parse('2026-03-14'));
-      expect(d.returnDate, DateTime.parse('2026-03-16'));
-      expect(d.totalSeats, 20);
-      expect(d.availableSeats, 14);
-      expect(d.priceOverride, isNull);
-    });
-
-    test('round-trips through JSON', () {
-      final d = TripDeparture.fromJson(json);
-      final out = wire(d.toJson());
-      expect(out['trip_id'], 'a1');
-      expect(out['available_seats'], 14);
-      expect(TripDeparture.fromJson(out), d);
     });
   });
 

@@ -47,10 +47,10 @@ begin
     ('00000000-0000-4000-8000-0000000a7001', '00000000-0000-4000-8000-00000000a0a0', 'RLS Trip A', 'Munnar', 10000, 'draft'),
     ('00000000-0000-4000-8000-0000000b7001', '00000000-0000-4000-8000-00000000b0b0', 'RLS Trip B', 'Hampi',   9000, 'draft');
 
-  insert into public.trip_departures (id, trip_id, departure_date, total_seats, available_seats, status)
+  insert into public.trip_departures (id, trip_id, start_date, total_seats, booked_seats, price_per_seat, status)
   values
-    ('00000000-0000-4000-8000-0000000a0d01', '00000000-0000-4000-8000-0000000a7001', current_date + 30, 10, 10, 'open'),
-    ('00000000-0000-4000-8000-0000000b0d01', '00000000-0000-4000-8000-0000000b7001', current_date + 30, 10, 10, 'open');
+    ('00000000-0000-4000-8000-0000000a0d01', '00000000-0000-4000-8000-0000000a7001', current_date + 30, 10, 0, 1000, 'open'),
+    ('00000000-0000-4000-8000-0000000b0d01', '00000000-0000-4000-8000-0000000b7001', current_date + 30, 10, 0, 1000, 'open');
 
   insert into public.bookings (id, traveler_id, trip_id, departure_id, status, seats,
                                subtotal, discount_amount, tax_amount, total_amount)

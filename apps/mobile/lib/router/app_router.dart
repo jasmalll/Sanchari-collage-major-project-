@@ -10,6 +10,7 @@ import '../screens/auth/forgot_password_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/register_screen.dart';
 import '../screens/auth/reset_password_screen.dart';
+import '../screens/booking_history_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/organizer/organizer_dashboard_screen.dart';
 import '../screens/organizer/organizer_onboarding_screen.dart';
@@ -86,7 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: Routes.explore, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.explore)),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.bookings, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.bookings)),
+            GoRoute(path: Routes.bookings, builder: (_, _) => const BookingHistoryScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: Routes.wishlist, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.wishlist)),
