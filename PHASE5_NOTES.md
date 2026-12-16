@@ -8,8 +8,8 @@ cd apps/admin_web && flutter run -d chrome --dart-define=SUPABASE_URL=... --dart
 ```
 Without the defines both apps show a "Setup required" screen instead of crashing.
 
-## Apply
-Run `supabase/migrations/0001_phase5_auth_kyc.sql` (review first).
+## Backend
+No Phase 5 migration; uses the deployed 0001-0003 migrations.
 
 ## Known limits / follow-ups
 - "Onboarding seen" is held in memory only (no shared_preferences yet).

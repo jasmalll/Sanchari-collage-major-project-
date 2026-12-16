@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,12 +28,11 @@ final passwordRecoveryProvider = StateProvider<bool>((ref) => false);
 
 class _RouterRefresh extends ChangeNotifier {
   _RouterRefresh(this._ref) {
-    void poke(Object? _, Object? __) => notifyListeners();
     _ref
-      ..listen(currentAuthUserProvider, poke)
-      ..listen(currentUserProfileProvider, poke)
-      ..listen(onboardingSeenProvider, poke)
-      ..listen(passwordRecoveryProvider, poke);
+      ..listen(currentAuthUserProvider, (_, _) => notifyListeners())
+      ..listen(currentUserProfileProvider, (_, _) => notifyListeners())
+      ..listen(onboardingSeenProvider, (_, _) => notifyListeners())
+      ..listen(passwordRecoveryProvider, (_, _) => notifyListeners());
   }
 
   final Ref _ref;
@@ -67,45 +65,45 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) => resolveRedirect(state.matchedLocation, refresh.state),
     routes: [
-      GoRoute(path: Routes.splash, builder: (_, __) => const SplashScreen()),
-      GoRoute(path: Routes.onboarding, builder: (_, __) => const OnboardingScreen()),
-      GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
-      GoRoute(path: Routes.register, builder: (_, __) => const RegisterScreen()),
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
       GoRoute(
         path: Routes.verifyEmail,
         builder: (_, s) => EmailVerificationScreen(email: s.extra is String ? s.extra as String : null),
       ),
-      GoRoute(path: Routes.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
-      GoRoute(path: Routes.resetPassword, builder: (_, __) => const ResetPasswordScreen()),
-      GoRoute(path: Routes.suspended, builder: (_, __) => const AccountSuspendedScreen()),
+      GoRoute(path: Routes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(path: Routes.resetPassword, builder: (_, _) => const ResetPasswordScreen()),
+      GoRoute(path: Routes.suspended, builder: (_, _) => const AccountSuspendedScreen()),
       StatefulShellRoute.indexedStack(
-        builder: (_, __, shell) => TravelerShell(shell: shell),
+        builder: (_, _, shell) => TravelerShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, __) => const TravelerTabPlaceholder(tab: TravelerTab.home)),
+            GoRoute(path: Routes.home, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.home)),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.explore, builder: (_, __) => const TravelerTabPlaceholder(tab: TravelerTab.explore)),
+            GoRoute(path: Routes.explore, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.explore)),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.bookings, builder: (_, __) => const TravelerTabPlaceholder(tab: TravelerTab.bookings)),
+            GoRoute(path: Routes.bookings, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.bookings)),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.wishlist, builder: (_, __) => const TravelerTabPlaceholder(tab: TravelerTab.wishlist)),
+            GoRoute(path: Routes.wishlist, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.wishlist)),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.profile,
-              builder: (_, __) => const TravelerProfileScreen(),
+              builder: (_, _) => const TravelerProfileScreen(),
               routes: [
-                GoRoute(path: 'settings', builder: (_, __) => const AccountSettingsScreen()),
+                GoRoute(path: 'settings', builder: (_, _) => const AccountSettingsScreen()),
               ],
             ),
           ]),
         ],
       ),
-      GoRoute(path: Routes.becomeOrganizer, builder: (_, __) => const OrganizerOnboardingScreen()),
-      GoRoute(path: Routes.organizer, builder: (_, __) => const OrganizerDashboardScreen()),
+      GoRoute(path: Routes.becomeOrganizer, builder: (_, _) => const OrganizerOnboardingScreen()),
+      GoRoute(path: Routes.organizer, builder: (_, _) => const OrganizerDashboardScreen()),
     ],
     errorBuilder: (context, state) => const Scaffold(
       body: Center(child: Text('Page not found')),

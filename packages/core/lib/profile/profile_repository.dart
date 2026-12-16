@@ -75,7 +75,7 @@ class ProfileRepository {
     final changes = <String, dynamic>{
       if (fullName != null) 'full_name': fullName.trim(),
       if (phone != null) 'phone': phone.trim().isEmpty ? null : phone.trim(),
-      if (avatarUrl != null) 'avatar_url': avatarUrl,
+      'avatar_url': ?avatarUrl,
     };
     if (changes.isEmpty) {
       final current = await fetchProfile(userId, attempts: 1);

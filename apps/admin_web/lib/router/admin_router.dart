@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,12 +19,11 @@ final adminNoticeProvider = StateProvider<String?>((ref) => null);
 
 class _AdminRefresh extends ChangeNotifier {
   _AdminRefresh(this._ref) {
-    void poke(Object? _, Object? __) => notifyListeners();
     _ref
-      ..listen(currentAuthUserProvider, poke)
-      ..listen(currentUserProfileProvider, poke)
-      ..listen(currentAalProvider, poke)
-      ..listen(adminLoginInProgressProvider, poke);
+      ..listen(currentAuthUserProvider, (_, _) => notifyListeners())
+      ..listen(currentUserProfileProvider, (_, _) => notifyListeners())
+      ..listen(currentAalProvider, (_, _) => notifyListeners())
+      ..listen(adminLoginInProgressProvider, (_, _) => notifyListeners());
   }
 
   final Ref _ref;
@@ -47,11 +45,11 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) => resolveAdminRedirect(state.matchedLocation, refresh.state),
     routes: [
-      GoRoute(path: AdminRoutes.splash, builder: (_, __) => const AdminSplashScreen()),
-      GoRoute(path: AdminRoutes.login, builder: (_, __) => const AdminLoginScreen()),
-      GoRoute(path: AdminRoutes.mfa, builder: (_, __) => const AdminMfaScreen()),
-      GoRoute(path: AdminRoutes.unauthorized, builder: (_, __) => const AdminUnauthorizedScreen()),
-      GoRoute(path: AdminRoutes.dashboard, builder: (_, __) => const AdminDashboardScreen()),
+      GoRoute(path: AdminRoutes.splash, builder: (_, _) => const AdminSplashScreen()),
+      GoRoute(path: AdminRoutes.login, builder: (_, _) => const AdminLoginScreen()),
+      GoRoute(path: AdminRoutes.mfa, builder: (_, _) => const AdminMfaScreen()),
+      GoRoute(path: AdminRoutes.unauthorized, builder: (_, _) => const AdminUnauthorizedScreen()),
+      GoRoute(path: AdminRoutes.dashboard, builder: (_, _) => const AdminDashboardScreen()),
     ],
     errorBuilder: (context, state) => const Scaffold(body: Center(child: Text('Page not found'))),
   );

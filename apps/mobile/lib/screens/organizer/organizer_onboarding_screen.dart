@@ -87,7 +87,7 @@ class _Body extends ConsumerWidget {
             userId: profile?.id,
           ),
           const SizedBox(height: AppSpacing.lg),
-        ] else if (o != null) ...[
+        ] else ...[
           _Summary(organizer: o),
           const SizedBox(height: AppSpacing.lg),
         ],

@@ -42,18 +42,9 @@ Other assumptions
 
 ## Phase 5 changes
 
-- The profile table is now `profiles` (it was assumed to be `user_profiles` in
-  Phases 1-3). Seed, RLS test and the `get-signed-doc-url` function were
-  updated to match. If your deployed table has another name, change
-  `ProfileRepository.profilesTable` and those three files.
-- `OrganizerProfile` now uses `support_email`, `support_phone` and
-  `verification_remarks` (previously `contact_email`, `contact_phone`,
-  `rejection_reason`). `supabase/migrations/0001_phase5_auth_kyc.sql` adds the
-  columns if they are missing.
-- `0001_phase5_auth_kyc.sql` also creates the private `organizer-documents`
-  bucket with owner-folder policies, locks `role`/`status` on `profiles` and
-  `verification_status`/`commission_rate` on `organizer_profiles` behind
-  triggers, and enables the RLS policies Phase 5 relies on. Review it against
-  your deployed policies before applying.
-- The migration assumes an `on_auth_user_created` trigger already inserts the
-  `profiles` row (copying `full_name` / `phone` from sign-up metadata).
+- The profile table is `profiles` (earlier phases assumed `user_profiles`).
+- `OrganizerProfile` uses `support_email`, `support_phone` and `verification_remarks`.
+- Phase 5 adds no migration: it relies on the already-deployed
+  `0001_initial_schema.sql`, `0002_functions_and_rpcs.sql` and
+  `0003_rls_and_storage.sql` (the `organizer-documents` bucket, owner-folder
+  storage policies, and role/status protection must exist there).
