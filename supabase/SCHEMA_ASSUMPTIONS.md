@@ -4,9 +4,9 @@ The deployed Supabase schema (24 tables, RLS, buckets) was not included in the
 project archive, so the Dart models, `seed.sql`, `rls_security_test.sql` and the
 `get-signed-doc-url` function were written against the conventional snake_case
 schema below. **Diff this against your real schema before relying on any of it.**
-If a column differs, fix the matching Freezed model in
-`packages/core/lib/models/` (or add `@JsonKey(name: ...)`), then re-run
-`dart run build_runner build --delete-conflicting-outputs`.
+If a column differs, edit the matching model in
+`packages/core/lib/models/` by hand: constructor, `fromJson`, the field,
+`toJson`, `copyWith`, `==` and `hashCode`. There is no code generation step.
 
 | Dart model | Table | Notable columns assumed |
 |---|---|---|

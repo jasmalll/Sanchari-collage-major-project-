@@ -1,17 +1,77 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:flutter/foundation.dart';
 
-part 'trip_facility.freezed.dart';
-part 'trip_facility.g.dart';
+@immutable
+class TripFacility {
+  const TripFacility({
+    required this.id,
+    required this.tripId,
+    required this.name,
+    this.icon,
+    this.isIncluded = true,
+  });
 
-@freezed
-abstract class TripFacility with _$TripFacility {
-  const factory TripFacility({
-    required String id,
-    required String tripId,
-    required String name,
-    String? icon,
-    @Default(true) bool isIncluded,
-  }) = _TripFacility;
+  factory TripFacility.fromJson(Map<String, dynamic> json) {
+    return TripFacility(
+      id: json['id'] as String,
+      tripId: json['trip_id'] as String,
+      name: json['name'] as String,
+      icon: json['icon'] as String?,
+      isIncluded: json['is_included'] as bool? ?? true,
+    );
+  }
 
-  factory TripFacility.fromJson(Map<String, dynamic> json) => _$TripFacilityFromJson(json);
+  final String id;
+  final String tripId;
+  final String name;
+  final String? icon;
+  final bool isIncluded;
+
+  Map<String, dynamic> toJson() {
+    return <String, dynamic>{
+      'id': id,
+      'trip_id': tripId,
+      'name': name,
+      'icon': icon,
+      'is_included': isIncluded,
+    };
+  }
+
+  /// Nullable fields take a closure, so `() => null` clears the value.
+  TripFacility copyWith({
+    String? id,
+    String? tripId,
+    String? name,
+    ValueGetter<String?>? icon,
+    bool? isIncluded,
+  }) {
+    return TripFacility(
+      id: id ?? this.id,
+      tripId: tripId ?? this.tripId,
+      name: name ?? this.name,
+      icon: icon != null ? icon() : this.icon,
+      isIncluded: isIncluded ?? this.isIncluded,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is TripFacility &&
+            other.runtimeType == runtimeType &&
+            other.id == id &&
+            other.tripId == tripId &&
+            other.name == name &&
+            other.icon == icon &&
+            other.isIncluded == isIncluded;
+  }
+
+  @override
+  int get hashCode => Object.hashAll(<Object?>[
+        runtimeType,
+        id,
+        tripId,
+        name,
+        icon,
+        isIncluded,
+      ]);
 }
