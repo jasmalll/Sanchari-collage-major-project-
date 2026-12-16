@@ -28,11 +28,6 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Generate Freezed / json_serializable code
-        # sanchari_core's generated files are not committed; every package
-        # that imports it (directly or transitively) needs them.
-        working-directory: packages/core
-        run: dart run build_runner build --delete-conflicting-outputs
       - name: Analyze
         run: flutter analyze
       - name: Test
