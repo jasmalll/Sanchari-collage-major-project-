@@ -1,0 +1,11 @@
+name: sanchari_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - apps/mobile
+  - apps/admin_web
+  - packages/core
+  - packages/ui_kit
