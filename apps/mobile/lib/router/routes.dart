@@ -10,6 +10,7 @@ abstract final class Routes {
 
   static const home = '/home';
   static const explore = '/explore';
+  static const notifications = '/notifications';
   static const bookings = '/bookings';
   static const wishlist = '/wishlist';
   static const profile = '/profile';

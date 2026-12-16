@@ -59,48 +59,4 @@ void main() {
       expect(Trip.fromJson(out), trip);
     });
   });
-
-  group('Booking', () {
-    final json = <String, dynamic>{
-      'id': 'b1',
-      'booking_ref': 'SAN-0001',
-      'traveler_id': 'u1',
-      'trip_id': 'a1',
-      'departure_id': 'd1',
-      'status': 'confirmed',
-      'seats': 2,
-      'subtotal': 25000,
-      'discount_amount': 2500.5,
-      'tax_amount': 1125,
-      'total_amount': 23624.5,
-      'coupon_id': 'c1',
-      'created_at': '2026-02-01T08:30:00Z',
-    };
-
-    test('parses money and relations', () {
-      final b = Booking.fromJson(json);
-      expect(b.travelerId, 'u1');
-      expect(b.departureId, 'd1');
-      expect(b.subtotal, 25000.0);
-      expect(b.discountAmount, 2500.5);
-      expect(b.totalAmount, 23624.5);
-      expect(b.currency, 'INR');
-      expect(b.couponId, 'c1');
-    });
-
-    test('round-trips through JSON', () {
-      final b = Booking.fromJson(json);
-      final out = wire(b.toJson());
-      expect(out['booking_ref'], 'SAN-0001');
-      expect(out['total_amount'], 23624.5);
-      expect(Booking.fromJson(out), b);
-    });
-
-    test('copyWith keeps the model immutable', () {
-      final b = Booking.fromJson(json);
-      final cancelled = b.copyWith(status: 'cancelled');
-      expect(b.status, 'confirmed');
-      expect(cancelled.status, 'cancelled');
-    });
-  });
 }

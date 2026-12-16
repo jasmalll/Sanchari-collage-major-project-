@@ -1,109 +1,51 @@
-import 'package:flutter/foundation.dart';
-
-@immutable
 class Complaint {
   const Complaint({
     required this.id,
-    this.bookingId,
     required this.userId,
+    this.bookingId,
     required this.subject,
-    this.description,
-    this.status = 'open',
-    this.priority = 'normal',
-    this.createdAt,
-    this.updatedAt,
+    required this.description,
+    required this.status,
+    this.assignedAdminId,
+    this.resolutionNotes,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
-  factory Complaint.fromJson(Map<String, dynamic> json) {
-    return Complaint(
-      id: json['id'] as String,
-      bookingId: json['booking_id'] as String?,
-      userId: json['user_id'] as String,
-      subject: json['subject'] as String,
-      description: json['description'] as String?,
-      status: json['status'] as String? ?? 'open',
-      priority: json['priority'] as String? ?? 'normal',
-      createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at'] as String),
-      updatedAt: json['updated_at'] == null ? null : DateTime.parse(json['updated_at'] as String),
-    );
-  }
+  factory Complaint.fromJson(Map<String, dynamic> j) => Complaint(
+        id: j['id'] as String,
+        userId: j['user_id'] as String,
+        bookingId: j['booking_id'] as String?,
+        subject: j['subject'] as String,
+        description: j['description'] as String,
+        status: j['status'] as String,
+        assignedAdminId: j['assigned_admin_id'] as String?,
+        resolutionNotes: j['resolution_notes'] as String?,
+        createdAt: DateTime.parse(j['created_at'] as String),
+        updatedAt: DateTime.parse(j['updated_at'] as String),
+      );
 
   final String id;
-  final String? bookingId;
   final String userId;
+  final String? bookingId;
   final String subject;
-  final String? description;
+  final String description;
   final String status;
-  final String priority;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
+  final String? assignedAdminId;
+  final String? resolutionNotes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'id': id,
-      'booking_id': bookingId,
-      'user_id': userId,
-      'subject': subject,
-      'description': description,
-      'status': status,
-      'priority': priority,
-      'created_at': createdAt?.toIso8601String(),
-      'updated_at': updatedAt?.toIso8601String(),
-    };
-  }
-
-  /// Nullable fields take a closure, so `() => null` clears the value.
-  Complaint copyWith({
-    String? id,
-    ValueGetter<String?>? bookingId,
-    String? userId,
-    String? subject,
-    ValueGetter<String?>? description,
-    String? status,
-    String? priority,
-    ValueGetter<DateTime?>? createdAt,
-    ValueGetter<DateTime?>? updatedAt,
-  }) {
-    return Complaint(
-      id: id ?? this.id,
-      bookingId: bookingId != null ? bookingId() : this.bookingId,
-      userId: userId ?? this.userId,
-      subject: subject ?? this.subject,
-      description: description != null ? description() : this.description,
-      status: status ?? this.status,
-      priority: priority ?? this.priority,
-      createdAt: createdAt != null ? createdAt() : this.createdAt,
-      updatedAt: updatedAt != null ? updatedAt() : this.updatedAt,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is Complaint &&
-            other.runtimeType == runtimeType &&
-            other.id == id &&
-            other.bookingId == bookingId &&
-            other.userId == userId &&
-            other.subject == subject &&
-            other.description == description &&
-            other.status == status &&
-            other.priority == priority &&
-            other.createdAt == createdAt &&
-            other.updatedAt == updatedAt;
-  }
-
-  @override
-  int get hashCode => Object.hashAll(<Object?>[
-        runtimeType,
-        id,
-        bookingId,
-        userId,
-        subject,
-        description,
-        status,
-        priority,
-        createdAt,
-        updatedAt,
-      ]);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'user_id': userId,
+        'booking_id': bookingId,
+        'subject': subject,
+        'description': description,
+        'status': status,
+        'assigned_admin_id': assignedAdminId,
+        'resolution_notes': resolutionNotes,
+        'created_at': createdAt.toIso8601String(),
+        'updated_at': updatedAt.toIso8601String(),
+      };
 }

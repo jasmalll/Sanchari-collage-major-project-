@@ -1,165 +1,91 @@
-import 'package:flutter/foundation.dart';
-
-@immutable
 class Booking {
   const Booking({
     required this.id,
-    this.bookingRef,
-    required this.travelerId,
+    required this.bookingReference,
+    required this.userId,
     required this.tripId,
     required this.departureId,
-    this.status = 'pending',
-    required this.seats,
-    this.subtotal = 0,
-    this.discountAmount = 0,
-    this.taxAmount = 0,
-    this.totalAmount = 0,
-    this.currency = 'INR',
+    required this.organizerId,
+    required this.seatsCount,
+    required this.unitPrice,
+    required this.subtotalAmount,
+    required this.discountAmount,
+    required this.taxAmount,
+    required this.totalAmount,
+    required this.currency,
     this.couponId,
-    this.expiresAt,
-    this.createdAt,
-    this.updatedAt,
+    required this.status,
+    this.holdExpiresAt,
+    this.idempotencyKey,
+    this.cancellationReason,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
-  factory Booking.fromJson(Map<String, dynamic> json) {
-    return Booking(
-      id: json['id'] as String,
-      bookingRef: json['booking_ref'] as String?,
-      travelerId: json['traveler_id'] as String,
-      tripId: json['trip_id'] as String,
-      departureId: json['departure_id'] as String,
-      status: json['status'] as String? ?? 'pending',
-      seats: (json['seats'] as num).toInt(),
-      subtotal: json['subtotal'] == null ? 0.0 : (json['subtotal'] as num).toDouble(),
-      discountAmount: json['discount_amount'] == null ? 0.0 : (json['discount_amount'] as num).toDouble(),
-      taxAmount: json['tax_amount'] == null ? 0.0 : (json['tax_amount'] as num).toDouble(),
-      totalAmount: json['total_amount'] == null ? 0.0 : (json['total_amount'] as num).toDouble(),
-      currency: json['currency'] as String? ?? 'INR',
-      couponId: json['coupon_id'] as String?,
-      expiresAt: json['expires_at'] == null ? null : DateTime.parse(json['expires_at'] as String),
-      createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at'] as String),
-      updatedAt: json['updated_at'] == null ? null : DateTime.parse(json['updated_at'] as String),
-    );
-  }
+  factory Booking.fromJson(Map<String, dynamic> j) => Booking(
+        id: j['id'] as String,
+        bookingReference: j['booking_reference'] as String,
+        userId: j['user_id'] as String,
+        tripId: j['trip_id'] as String,
+        departureId: j['departure_id'] as String,
+        organizerId: j['organizer_id'] as String,
+        seatsCount: (j['seats_count'] as num).toInt(),
+        unitPrice: (j['unit_price'] as num).toDouble(),
+        subtotalAmount: (j['subtotal_amount'] as num).toDouble(),
+        discountAmount: (j['discount_amount'] as num).toDouble(),
+        taxAmount: (j['tax_amount'] as num).toDouble(),
+        totalAmount: (j['total_amount'] as num).toDouble(),
+        currency: j['currency'] as String,
+        couponId: j['coupon_id'] as String?,
+        status: j['status'] as String,
+        holdExpiresAt: DateTime.tryParse(j['hold_expires_at'] as String? ?? ''),
+        idempotencyKey: j['idempotency_key'] as String?,
+        cancellationReason: j['cancellation_reason'] as String?,
+        createdAt: DateTime.parse(j['created_at'] as String),
+        updatedAt: DateTime.parse(j['updated_at'] as String),
+      );
 
   final String id;
-  final String? bookingRef;
-  final String travelerId;
+  final String bookingReference;
+  final String userId;
   final String tripId;
   final String departureId;
-  final String status;
-  final int seats;
-  final double subtotal;
+  final String organizerId;
+  final int seatsCount;
+  final double unitPrice;
+  final double subtotalAmount;
   final double discountAmount;
   final double taxAmount;
   final double totalAmount;
   final String currency;
   final String? couponId;
-  final DateTime? expiresAt;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
+  final String status;
+  final DateTime? holdExpiresAt;
+  final String? idempotencyKey;
+  final String? cancellationReason;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'id': id,
-      'booking_ref': bookingRef,
-      'traveler_id': travelerId,
-      'trip_id': tripId,
-      'departure_id': departureId,
-      'status': status,
-      'seats': seats,
-      'subtotal': subtotal,
-      'discount_amount': discountAmount,
-      'tax_amount': taxAmount,
-      'total_amount': totalAmount,
-      'currency': currency,
-      'coupon_id': couponId,
-      'expires_at': expiresAt?.toIso8601String(),
-      'created_at': createdAt?.toIso8601String(),
-      'updated_at': updatedAt?.toIso8601String(),
-    };
-  }
-
-  /// Nullable fields take a closure, so `() => null` clears the value.
-  Booking copyWith({
-    String? id,
-    ValueGetter<String?>? bookingRef,
-    String? travelerId,
-    String? tripId,
-    String? departureId,
-    String? status,
-    int? seats,
-    double? subtotal,
-    double? discountAmount,
-    double? taxAmount,
-    double? totalAmount,
-    String? currency,
-    ValueGetter<String?>? couponId,
-    ValueGetter<DateTime?>? expiresAt,
-    ValueGetter<DateTime?>? createdAt,
-    ValueGetter<DateTime?>? updatedAt,
-  }) {
-    return Booking(
-      id: id ?? this.id,
-      bookingRef: bookingRef != null ? bookingRef() : this.bookingRef,
-      travelerId: travelerId ?? this.travelerId,
-      tripId: tripId ?? this.tripId,
-      departureId: departureId ?? this.departureId,
-      status: status ?? this.status,
-      seats: seats ?? this.seats,
-      subtotal: subtotal ?? this.subtotal,
-      discountAmount: discountAmount ?? this.discountAmount,
-      taxAmount: taxAmount ?? this.taxAmount,
-      totalAmount: totalAmount ?? this.totalAmount,
-      currency: currency ?? this.currency,
-      couponId: couponId != null ? couponId() : this.couponId,
-      expiresAt: expiresAt != null ? expiresAt() : this.expiresAt,
-      createdAt: createdAt != null ? createdAt() : this.createdAt,
-      updatedAt: updatedAt != null ? updatedAt() : this.updatedAt,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is Booking &&
-            other.runtimeType == runtimeType &&
-            other.id == id &&
-            other.bookingRef == bookingRef &&
-            other.travelerId == travelerId &&
-            other.tripId == tripId &&
-            other.departureId == departureId &&
-            other.status == status &&
-            other.seats == seats &&
-            other.subtotal == subtotal &&
-            other.discountAmount == discountAmount &&
-            other.taxAmount == taxAmount &&
-            other.totalAmount == totalAmount &&
-            other.currency == currency &&
-            other.couponId == couponId &&
-            other.expiresAt == expiresAt &&
-            other.createdAt == createdAt &&
-            other.updatedAt == updatedAt;
-  }
-
-  @override
-  int get hashCode => Object.hashAll(<Object?>[
-        runtimeType,
-        id,
-        bookingRef,
-        travelerId,
-        tripId,
-        departureId,
-        status,
-        seats,
-        subtotal,
-        discountAmount,
-        taxAmount,
-        totalAmount,
-        currency,
-        couponId,
-        expiresAt,
-        createdAt,
-        updatedAt,
-      ]);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'booking_reference': bookingReference,
+        'user_id': userId,
+        'trip_id': tripId,
+        'departure_id': departureId,
+        'organizer_id': organizerId,
+        'seats_count': seatsCount,
+        'unit_price': unitPrice,
+        'subtotal_amount': subtotalAmount,
+        'discount_amount': discountAmount,
+        'tax_amount': taxAmount,
+        'total_amount': totalAmount,
+        'currency': currency,
+        'coupon_id': couponId,
+        'status': status,
+        'hold_expires_at': holdExpiresAt?.toIso8601String(),
+        'idempotency_key': idempotencyKey,
+        'cancellation_reason': cancellationReason,
+        'created_at': createdAt.toIso8601String(),
+        'updated_at': updatedAt.toIso8601String(),
+      };
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/models.dart';
 import '../providers.dart';
 import '../services/supabase_service.dart';
 import 'booking_summary.dart';
@@ -68,11 +69,14 @@ class NotificationRepository {
   NotificationRepository(this._client);
   final SupabaseClient _client;
 
-  Future<List<JsonMap>> fetchNotifications(String userId) => _client
+  Future<List<AppNotification>> fetchNotifications(String userId) async {
+    final rows = await _client
       .from('notifications')
       .select()
       .eq('user_id', userId)
       .order('created_at', ascending: false);
+    return rows.map(AppNotification.fromJson).toList();
+  }
 
   Future<void> markAsRead(String id) =>
       _client.from('notifications').update({'is_read': true}).eq('id', id);
@@ -91,15 +95,16 @@ final notificationRepositoryProvider = Provider<NotificationRepository>(
     (ref) => NotificationRepository(ref.watch(supabaseClientProvider)));
 
 /// Invalidate after marking notifications as read.
-final unreadNotificationCountProvider =
-    FutureProvider.autoDispose<int>((ref) async {
+final notificationsProvider =
+    FutureProvider.autoDispose<List<AppNotification>>((ref) async {
   final user = ref.watch(currentAuthUserProvider);
-  if (user == null) return 0;
-  final rows = await ref
-      .watch(notificationRepositoryProvider)
-      .fetchNotifications(user.id);
-  return rows.where((n) => n['is_read'] != true).length;
+  if (user == null) return const [];
+  return ref.watch(notificationRepositoryProvider).fetchNotifications(user.id);
 });
+
+final unreadNotificationCountProvider = Provider.autoDispose<int>((ref) =>
+    ref.watch(notificationsProvider).valueOrNull?.where((n) => !n.isRead).length ??
+    0);
 
 final myBookingsProvider =
     FutureProvider.autoDispose<List<BookingSummaryItem>>((ref) async {
