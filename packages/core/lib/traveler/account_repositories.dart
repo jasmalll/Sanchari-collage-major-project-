@@ -5,22 +5,20 @@ import '../providers.dart';
 import '../services/supabase_service.dart';
 import 'booking_summary.dart';
 
-typedef Row = Map<String, dynamic>;
-
 class TravelerBookingRepository {
   TravelerBookingRepository(this._client);
   final SupabaseClient _client;
 
   Future<List<BookingSummaryItem>> fetchMyBookings(String userId) async {
     final rows = await _client
-      .from('bookings')
-      .select('*, trips(title, destination, trip_images(*)), trip_departures(*)')
-      .eq('user_id', userId)
-      .order('created_at', ascending: false);
+        .from('bookings')
+        .select('*, trips(title, destination, trip_images(*)), trip_departures(*)')
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
     return rows.map(BookingSummaryItem.fromJson).toList();
   }
 
-  Future<Row> fetchBookingDetail(String bookingId) => _client
+  Future> fetchBookingDetail(String bookingId) => _client
       .from('bookings')
       .select('*, trips(title, destination), trip_departures(*), '
           'booking_travelers(*), booking_status_history(*), payments(*)')
@@ -68,7 +66,7 @@ class NotificationRepository {
   NotificationRepository(this._client);
   final SupabaseClient _client;
 
-  Future<List<Row>> fetchNotifications(String userId) => _client
+  Future<List>> fetchNotifications(String userId) => _client
       .from('notifications')
       .select()
       .eq('user_id', userId)
