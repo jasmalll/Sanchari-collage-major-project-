@@ -20,6 +20,10 @@ import '../screens/profile/account_settings_screen.dart';
 import '../screens/profile/traveler_profile_screen.dart';
 import '../screens/shell/traveler_shell.dart';
 import '../screens/splash_screen.dart';
+import '../screens/traveler_home_screen.dart';
+import '../screens/trip_detail_screen.dart';
+import '../screens/trip_explore_screen.dart';
+import '../screens/wishlist_screen.dart';
 import 'redirect.dart';
 import 'routes.dart';
 
@@ -84,10 +88,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => TravelerShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.home)),
+            GoRoute(path: Routes.home, builder: (_, _) => const TravelerHomeScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.explore, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.explore)),
+            GoRoute(path: Routes.explore, builder: (_, _) => const TripExploreScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
@@ -103,7 +107,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.wishlist, builder: (_, _) => const TravelerTabPlaceholder(tab: TravelerTab.wishlist)),
+            GoRoute(path: Routes.wishlist, builder: (_, _) => const WishlistScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
@@ -114,6 +118,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               ],
             ),
           ]),
+        ],
+      ),
+      GoRoute(
+        path: '/trips/:tripId',
+        builder: (_, s) => TripDetailScreen(tripId: s.pathParameters['tripId']!),
+        routes: [
+          GoRoute(path: 'book', builder: (_, _) => const BookingHookScreen()),
         ],
       ),
       GoRoute(path: Routes.becomeOrganizer, builder: (_, _) => const OrganizerOnboardingScreen()),

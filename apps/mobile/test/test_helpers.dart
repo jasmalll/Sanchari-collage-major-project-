@@ -2,6 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+class FakeWishlist implements WishlistRepository {
+  @override
+  Future<Set<String>> fetchIds(String userId) async => {'t'};
+
+  @override
+  Future<void> setWishlisted(String userId, String tripId, bool saved) async {}
+}
+
 User fakeUser({bool verified = true}) => User(
       id: 'user-1',
       appMetadata: const <String, dynamic>{},
@@ -35,4 +43,7 @@ List<Override> signedIn({
         ),
       ),
       currentOrganizerProfileProvider.overrideWith((ref) => Stream<OrganizerProfile?>.value(organizer)),
+      featuredTripsProvider.overrideWith((ref) async => <Trip>[]),
+      notificationsProvider.overrideWith((ref) async => <AppNotification>[]),
+      wishlistRepositoryProvider.overrideWithValue(FakeWishlist()),
     ];

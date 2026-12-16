@@ -28,6 +28,7 @@ class TripRepository {
   Future<List<Trip>> searchTrips({
     String? query,
     String? category,
+    String? destination,
     double? minPrice,
     double? maxPrice,
     int? maxDays,
@@ -44,6 +45,8 @@ class TripRepository {
     if (text.isNotEmpty) {
       q = q.or('title.ilike.%$text%,destination.ilike.%$text%');
     }
+    final place = sanitizeSearch(destination ?? '');
+    if (place.isNotEmpty) q = q.ilike('destination', '%$place%');
     if (category != null) q = q.eq('category', category);
     if (minPrice != null) q = q.gte('base_price', minPrice);
     if (maxPrice != null) q = q.lte('base_price', maxPrice);
@@ -64,6 +67,17 @@ class TripRepository {
   /// Newest approved trips.
   Future<List<Trip>> fetchFeaturedTrips({int limit = 6}) =>
       searchTrips(pageSize: limit);
+
+  Future<List<Trip>> fetchByIds(Set<String> ids) async {
+    if (ids.isEmpty) return [];
+    final rows = await _client
+        .from('trips')
+        .select('*, trip_images(*)')
+        .eq('status', 'approved')
+        .inFilter('id', ids.toList())
+        .order('title');
+    return rows.map(_withCover).toList();
+  }
 
   Future<TripDetailBundle> fetchTripDetail(String tripId) async {
     final row = await _client

@@ -53,7 +53,7 @@ void main() {
 
   testWidgets('active traveler reaches the traveler shell', (t) async {
     await pumpApp(t, signedIn());
-    expect(find.text('Home is coming soon'), findsOneWidget);
+    expect(find.text('Featured trips'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
   });
 
