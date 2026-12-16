@@ -38,6 +38,12 @@ class UserProfile {
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
+  bool get isAdmin => role == 'admin';
+  bool get isOrganizer => role == 'organizer';
+  bool get isTraveler => role == 'traveler';
+  bool get isSuspended => status == 'suspended';
+  bool get isActive => status == 'active';
+
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,

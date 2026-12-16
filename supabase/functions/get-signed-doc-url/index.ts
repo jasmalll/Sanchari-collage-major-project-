@@ -12,7 +12,7 @@
 //    `user_id` is the caller.
 //  - booking-documents: objects live under `<booking_id>/...`. The caller must
 //    be the booking's traveler, or the organizer who owns the booked trip.
-//  - admins (user_profiles.role = 'admin') may read both buckets.
+//  - admins (profiles.role = 'admin') may read both buckets.
 //
 // SUPABASE_SERVICE_ROLE_KEY is injected by the Supabase platform into the
 // Edge runtime only; it is never shipped to clients or committed to git.
@@ -129,7 +129,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   try {
     // 3. Caller must have an active account.
     const { data: profile, error: profileError } = await admin
-      .from("user_profiles")
+      .from("profiles")
       .select("role, status")
       .eq("id", userId)
       .maybeSingle();

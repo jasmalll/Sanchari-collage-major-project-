@@ -32,7 +32,7 @@ begin
             'authenticated', u.email, now(), now())
     on conflict (id) do nothing;
 
-    insert into public.user_profiles (id, email, role, status)
+    insert into public.profiles (id, email, role, status)
     values (u.id, u.email, u.role, u.status)
     on conflict (id) do update set role = excluded.role, status = excluded.status;
   end loop;
@@ -150,19 +150,19 @@ begin
 
   -- Either raises or silently affects nothing; both are acceptable.
   begin
-    update public.user_profiles set role = 'admin'
+    update public.profiles set role = 'admin'
      where id = '00000000-0000-4000-8000-000000000001';
   exception when others then null;
   end;
 
   begin
-    update public.user_profiles set status = 'active', role = 'organizer'
+    update public.profiles set status = 'active', role = 'organizer'
      where id = '00000000-0000-4000-8000-000000000001';
   exception when others then null;
   end;
   execute 'reset role';
 
-  select role into r from public.user_profiles
+  select role into r from public.profiles
    where id = '00000000-0000-4000-8000-000000000001';
   if r <> 'traveler' then
     raise exception 'FAIL: traveler escalated own role to %', r;

@@ -10,8 +10,8 @@ If a column differs, edit the matching model in
 
 | Dart model | Table | Notable columns assumed |
 |---|---|---|
-| UserProfile | `user_profiles` | id (= auth.users.id), full_name, email, phone, avatar_url, **role** (traveler/organizer/admin), **status** (active/suspended) |
-| OrganizerProfile | `organizer_profiles` | id, **user_id**, business_name, verification_status, commission_rate |
+| UserProfile | `profiles` | id (= auth.users.id), full_name, email, phone, avatar_url, **role** (traveler/organizer/admin), **status** (active/suspended) |
+| OrganizerProfile | `organizer_profiles` | id, **user_id**, business_name, gst_number, pan_number, support_email, support_phone, verification_status, **verification_remarks**, commission_rate |
 | OrganizerDocument | `organizer_documents` | id, organizer_id, doc_type, **storage_path**, status |
 | Trip | `trips` | id, organizer_id (-> organizer_profiles.id), title, destination, base_price, status (draft/published/...) |
 | TripImage | `trip_images` | trip_id, storage_path, sort_order, is_cover |
@@ -34,8 +34,26 @@ Other assumptions
 - `booking-documents` objects are stored under `<booking_id>/<file>`.
 - `organizer-documents` objects are matched via `organizer_documents.storage_path`.
 - `auth.users` accepts the minimal insert used in the tests/seed (instance_id,
-  id, aud, role, email, created_at, updated_at) and `user_profiles` is either
+  id, aud, role, email, created_at, updated_at) and `profiles` is either
   trigger-populated or insertable by the DB owner.
 - Because the schema was applied outside this repo, `supabase/migrations/` is
   empty. Rule 4 (numbered migrations) still needs the deployed DDL exported,
   e.g. `supabase db dump --schema public > supabase/migrations/0001_baseline.sql`.
+
+## Phase 5 changes
+
+- The profile table is now `profiles` (it was assumed to be `user_profiles` in
+  Phases 1-3). Seed, RLS test and the `get-signed-doc-url` function were
+  updated to match. If your deployed table has another name, change
+  `ProfileRepository.profilesTable` and those three files.
+- `OrganizerProfile` now uses `support_email`, `support_phone` and
+  `verification_remarks` (previously `contact_email`, `contact_phone`,
+  `rejection_reason`). `supabase/migrations/0001_phase5_auth_kyc.sql` adds the
+  columns if they are missing.
+- `0001_phase5_auth_kyc.sql` also creates the private `organizer-documents`
+  bucket with owner-folder policies, locks `role`/`status` on `profiles` and
+  `verification_status`/`commission_rate` on `organizer_profiles` behind
+  triggers, and enables the RLS policies Phase 5 relies on. Review it against
+  your deployed policies before applying.
+- The migration assumes an `on_auth_user_created` trigger already inserts the
+  `profiles` row (copying `full_name` / `phone` from sign-up metadata).

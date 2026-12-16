@@ -10,7 +10,7 @@ values ('00000000-0000-0000-0000-000000000000', '5eed0000-0000-4000-8000-0000000
         'seed-organizer@sanchari.invalid', now(), now())
 on conflict do nothing;
 
-insert into public.user_profiles (id, full_name, email, role, status)
+insert into public.profiles (id, full_name, email, role, status)
 values ('5eed0000-0000-4000-8000-000000000001', 'Sanchari Demo Tours', 'seed-organizer@sanchari.invalid', 'organizer', 'active')
 on conflict (id) do nothing;
 

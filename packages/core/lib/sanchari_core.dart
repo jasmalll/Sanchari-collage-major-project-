@@ -1,6 +1,11 @@
 /// Shared config, services and data models for Sanchari.
 library;
 
+export 'auth/auth_repository.dart';
+export 'auth/sanchari_failure.dart';
 export 'config/env_config.dart';
 export 'models/models.dart';
+export 'profile/profile_repository.dart';
+export 'providers.dart';
 export 'services/supabase_service.dart';
+export 'validation/validators.dart';
