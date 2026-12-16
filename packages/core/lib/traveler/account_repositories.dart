@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/models.dart';
 import '../providers.dart';
 import '../services/supabase_service.dart';
+import 'booking_detail_bundle.dart';
 import 'booking_summary.dart';
 
 typedef JsonMap = Map<String,dynamic>;
@@ -21,12 +22,19 @@ class TravelerBookingRepository {
     return rows.map(BookingSummaryItem.fromJson).toList();
   }
 
-  Future<JsonMap> fetchBookingDetail(String bookingId) => _client
-      .from('bookings')
-      .select('*, trips(title, destination), trip_departures(*), '
-          'booking_travelers(*), booking_status_history(*), payments(*)')
-      .eq('id', bookingId)
-      .single();
+  Future<BookingDetailBundle> fetchBookingDetail(String bookingId) async {
+    final row = await _client
+        .from('bookings')
+        .select('*, trips(title, destination, trip_images(*)), '
+            'trip_departures(*), booking_travelers(*), '
+            'booking_status_history(*), payments(*)')
+        .eq('id', bookingId)
+        .single();
+    return BookingDetailBundle.fromJson(
+      row,
+      imageUrl: _client.storage.from('trip-images').getPublicUrl,
+    );
+  }
 
   /// The confirmed check here is for UX; RLS must enforce it.
   Future<void> submitReview({
@@ -36,10 +44,11 @@ class TravelerBookingRepository {
     required int rating,
     String? comment,
   }) async {
-    final booking = await fetchBookingDetail(bookingId);
-    if (booking['status'] != 'confirmed' ||
-        booking['user_id'] != userId ||
-        booking['trip_id'] != tripId) {
+    RangeError.checkValueInInterval(rating, 1, 5, 'rating');
+    final booking = (await fetchBookingDetail(bookingId)).booking;
+    if (booking.status != 'confirmed' ||
+        booking.userId != userId ||
+        booking.tripId != tripId) {
       throw StateError('Only confirmed bookings can be reviewed.');
     }
     await _client.from('reviews').insert({
@@ -90,6 +99,11 @@ class NotificationRepository {
 
 final travelerBookingRepositoryProvider = Provider<TravelerBookingRepository>(
     (ref) => TravelerBookingRepository(ref.watch(supabaseClientProvider)));
+
+final bookingDetailProvider = FutureProvider.autoDispose
+    .family<BookingDetailBundle, String>((ref, bookingId) => ref
+        .watch(travelerBookingRepositoryProvider)
+        .fetchBookingDetail(bookingId));
 
 final notificationRepositoryProvider = Provider<NotificationRepository>(
     (ref) => NotificationRepository(ref.watch(supabaseClientProvider)));

@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
+
+import '../router/routes.dart';
 
 class BookingHistoryScreen extends ConsumerWidget {
   const BookingHistoryScreen({super.key});
@@ -58,26 +61,30 @@ class _BookingList extends ConsumerWidget {
         itemBuilder: (context, i) {
           final b = items[i];
           return Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(spacing: 8, runSpacing: 4, children: [
-                    Text(b.reference),
-                    SanchariStatusBadge(b.status),
-                  ]),
-                  const SizedBox(height: 8),
-                  Text(b.title, style: Theme.of(context).textTheme.titleMedium),
-                  Text(b.destination),
-                  Text(b.formattedDates),
-                  Text('Seats: ${b.seats}'),
-                  Text(
-                    b.formattedTotal,
-                    style: const TextStyle(
-                        fontFeatures: [FontFeature.tabularFigures()]),
-                  ),
-                ],
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => context.go('${Routes.bookings}/${b.id}'),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(spacing: 8, runSpacing: 4, children: [
+                      Text(b.reference),
+                      SanchariStatusBadge(b.status),
+                    ]),
+                    const SizedBox(height: 8),
+                    Text(b.title, style: Theme.of(context).textTheme.titleMedium),
+                    Text(b.destination),
+                    Text(b.formattedDates),
+                    Text('Seats: ${b.seats}'),
+                    Text(
+                      b.formattedTotal,
+                      style: const TextStyle(
+                          fontFeatures: [FontFeature.tabularFigures()]),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
