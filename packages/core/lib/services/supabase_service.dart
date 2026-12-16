@@ -16,7 +16,7 @@ class SupabaseService {
     EnvConfig.validate();
     await Supabase.initialize(
       url: EnvConfig.supabaseUrl,
-      anonKey: EnvConfig.supabaseAnonKey,
+      publishableKey: EnvConfig.supabaseAnonKey,
     );
     _initialized = true;
   }
