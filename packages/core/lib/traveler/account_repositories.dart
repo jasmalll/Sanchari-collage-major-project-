@@ -5,7 +5,7 @@ import '../providers.dart';
 import '../services/supabase_service.dart';
 import 'booking_summary.dart';
 
-typedef _Json = Map<String,dynamic>;
+typedef JsonMap = Map<String,dynamic>;
 
 class TravelerBookingRepository {
   TravelerBookingRepository(this._client);
@@ -20,7 +20,7 @@ class TravelerBookingRepository {
     return rows.map(BookingSummaryItem.fromJson).toList();
   }
 
-  Future<_Json> fetchBookingDetail(String bookingId) => _client
+  Future<JsonMap> fetchBookingDetail(String bookingId) => _client
       .from('bookings')
       .select('*, trips(title, destination), trip_departures(*), '
           'booking_travelers(*), booking_status_history(*), payments(*)')
@@ -68,7 +68,7 @@ class NotificationRepository {
   NotificationRepository(this._client);
   final SupabaseClient _client;
 
-  Future<List<_Json>> fetchNotifications(String userId) => _client
+  Future<List<JsonMap>> fetchNotifications(String userId) => _client
       .from('notifications')
       .select()
       .eq('user_id', userId)
@@ -107,4 +107,3 @@ final myBookingsProvider =
   if (user == null) return const [];
   return ref.watch(travelerBookingRepositoryProvider).fetchMyBookings(user.id);
 });
-
