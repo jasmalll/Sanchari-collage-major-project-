@@ -14,6 +14,7 @@ import '../screens/booking_detail_screen.dart';
 import '../screens/booking_history_screen.dart';
 import '../screens/notifications_screen.dart';
 import '../screens/onboarding_screen.dart';
+import '../screens/payment_screen.dart';
 import '../screens/organizer/organizer_dashboard_screen.dart';
 import '../screens/organizer/organizer_onboarding_screen.dart';
 import '../screens/profile/account_settings_screen.dart';
@@ -103,6 +104,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                   path: ':bookingId',
                   builder: (_, s) => BookingDetailScreen(
                       bookingId: s.pathParameters['bookingId']!),
+                  routes: [
+                    GoRoute(
+                      path: 'pay',
+                      builder: (_, s) => PaymentScreen(
+                          bookingId: s.pathParameters['bookingId']!),
+                    ),
+                  ],
                 ),
               ],
             ),

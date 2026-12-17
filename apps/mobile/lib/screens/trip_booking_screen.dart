@@ -432,8 +432,7 @@ class _HoldState extends State<_HoldCard> {
           if (held)
             SanchariPrimaryButton(
               label: 'Proceed to Payment',
-              onPressed: () => SanchariToast.info(context,
-                  'Online payment is not available in this version yet.'),
+              onPressed: () => context.go('/bookings/${hold.bookingId}/pay'),
             )
           else
             SanchariPrimaryButton(

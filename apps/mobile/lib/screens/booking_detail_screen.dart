@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
@@ -49,6 +50,14 @@ class BookingDetailScreen extends ConsumerWidget {
               spacing: AppSpacing.md,
               children: [
                 _Header(bundle),
+                if (bundle.booking.status == 'pending_payment' &&
+                    (bundle.booking.holdExpiresAt?.isAfter(DateTime.now()) ??
+                        false))
+                  SanchariPrimaryButton(
+                    label: 'Pay Now',
+                    icon: Icons.lock_outline,
+                    onPressed: () => context.go('/bookings/$bookingId/pay'),
+                  ),
                 _Timeline(bundle),
                 _Travelers(bundle.travelers),
                 _PriceBreakdown(bundle.booking),

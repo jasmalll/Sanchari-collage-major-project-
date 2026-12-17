@@ -45,6 +45,10 @@ class EnvConfig {
     }
   }
 
+  /// Name of the payment Edge Function. Empty means local simulation.
+  static const String paymentFunction =
+      String.fromEnvironment('PAYMENT_FUNCTION');
+
   static bool get hasRazorpay => razorpayKeyId.isNotEmpty;
   static bool get hasMaps => mapsApiKey.isNotEmpty;
 }

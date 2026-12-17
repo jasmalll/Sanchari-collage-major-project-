@@ -13,6 +13,7 @@ export 'traveler/account_repositories.dart';
 export 'traveler/booking_detail_bundle.dart';
 export 'traveler/booking_summary.dart';
 export 'traveler/checkout_repository.dart';
+export 'traveler/payment_repository.dart';
 export 'traveler/trip_providers.dart';
 export 'traveler/trip_repository.dart';
 export 'traveler/wishlist_repository.dart';
