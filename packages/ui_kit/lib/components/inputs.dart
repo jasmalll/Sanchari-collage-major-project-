@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 class SanchariTextField extends StatelessWidget {
-  const SanchariTextField({super.key, required this.label, this.controller, this.validator, this.onChanged, this.keyboardType, this.obscureText = false, this.suffixIcon, this.enabled = true});
+  const SanchariTextField({super.key, required this.label, this.controller, this.validator, this.onChanged, this.keyboardType, this.obscureText = false, this.suffixIcon, this.enabled = true, this.prefixIcon, this.textInputAction = TextInputAction.next, this.onSubmitted, this.autofillHints});
+
+  final IconData? prefixIcon;
+  final TextInputAction textInputAction;
+  final ValueChanged<String>? onSubmitted;
+  final Iterable<String>? autofillHints;
 
   final String label;
   final TextEditingController? controller;
@@ -20,14 +25,19 @@ class SanchariTextField extends StatelessWidget {
         keyboardType: keyboardType,
         obscureText: obscureText,
         enabled: enabled,
+        textInputAction: textInputAction,
+        onFieldSubmitted: onSubmitted,
+        autofillHints: enabled ? autofillHints : null,
         autovalidateMode: AutovalidateMode.onUserInteraction,
-        decoration: InputDecoration(labelText: label, suffixIcon: suffixIcon),
+        decoration: InputDecoration(labelText: label, suffixIcon: suffixIcon, prefixIcon: prefixIcon == null ? null : Icon(prefixIcon)),
       );
 }
 
 class SanchariPasswordField extends StatefulWidget {
-  const SanchariPasswordField({super.key, this.label = 'Password', this.controller, this.validator});
+  const SanchariPasswordField({super.key, this.label = 'Password', this.controller, this.validator, this.textInputAction = TextInputAction.next, this.onSubmitted});
 
+  final TextInputAction textInputAction;
+  final ValueChanged<String>? onSubmitted;
   final String label;
   final TextEditingController? controller;
   final FormFieldValidator<String>? validator;
@@ -45,9 +55,12 @@ class _PasswordState extends State<SanchariPasswordField> {
         controller: widget.controller,
         validator: widget.validator,
         obscureText: _hidden,
+        prefixIcon: Icons.lock_outline,
+        textInputAction: widget.textInputAction,
+        onSubmitted: widget.onSubmitted,
         suffixIcon: IconButton(
           tooltip: _hidden ? 'Show password' : 'Hide password',
-          icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
+          icon: Icon(_hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined),
           onPressed: () => setState(() => _hidden = !_hidden),
         ),
       );

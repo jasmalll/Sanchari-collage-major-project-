@@ -27,10 +27,10 @@ abstract final class AppTheme {
       error: error,
       onError: onPrimary,
     );
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md));
-    const min = Size(AppSpacing.touch, AppSpacing.touch);
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg));
+    const min = Size(AppSpacing.touch, 52);
     OutlineInputBorder input(Color c, [double width = 1]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           borderSide: BorderSide(color: c, width: width),
         );
     return ThemeData(
@@ -39,8 +39,14 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: d ? AppColors.backgroundDark : AppColors.background,
       textTheme: AppTypography.textTheme(text),
       dividerColor: line,
+      appBarTheme: AppBarTheme(
+        backgroundColor: d ? AppColors.backgroundDark : AppColors.background,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 18),
         fillColor: surface,
         enabledBorder: input(AppColors.outline),
         focusedBorder: input(primary, 2),

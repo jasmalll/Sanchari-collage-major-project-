@@ -50,6 +50,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) => AuthScaffold(
         title: 'Welcome back',
+        showSkyline: true,
         subtitle: 'Sign in to continue your journey.',
         children: [
           Form(
@@ -59,12 +60,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               children: [
                 SanchariTextField(
                   label: 'Email',
+                  prefixIcon: Icons.mail_outline,
+                  autofillHints: const [AutofillHints.email],
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
                   validator: Validators.email,
                   enabled: !_busy,
                 ),
                 SanchariPasswordField(
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) {
+                    if (!_busy) _submit();
+                  },
                   controller: _password,
                   validator: (v) => (v == null || v.isEmpty) ? 'Password is required' : null,
                 ),
@@ -79,7 +86,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
           ),
           SanchariPrimaryButton(label: 'Sign in', isLoading: _busy, onPressed: _submit),
+          const Row(spacing: AppSpacing.md, children: [
+            Expanded(child: Divider()),
+            Text('OR'),
+            Expanded(child: Divider()),
+          ]),
           SanchariSecondaryButton(
+            icon: Icons.person_add_alt,
             label: 'Create an account',
             onPressed: _busy ? null : () => context.push(Routes.register),
           ),

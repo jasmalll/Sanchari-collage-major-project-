@@ -70,6 +70,8 @@ void main() {
     await pumpApp(t, signedOut());
     await t.tap(find.text('Get Started'));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.text('Sign in'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Sign in'));
     await t.pump();
     expect(find.text('Email is required'), findsOneWidget);

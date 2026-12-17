@@ -70,12 +70,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               children: [
                 SanchariTextField(
                   label: 'Full name',
+                  prefixIcon: Icons.person_outline,
+                  autofillHints: const [AutofillHints.name],
                   controller: _name,
                   validator: Validators.fullName,
                   enabled: !_busy,
                 ),
                 SanchariTextField(
                   label: 'Email',
+                  prefixIcon: Icons.mail_outline,
+                  autofillHints: const [AutofillHints.email],
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
                   validator: Validators.email,
@@ -83,6 +87,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 SanchariTextField(
                   label: 'Phone (optional)',
+                  prefixIcon: Icons.phone_outlined,
+                  autofillHints: const [AutofillHints.telephoneNumber],
                   controller: _phone,
                   keyboardType: TextInputType.phone,
                   validator: Validators.optionalPhone,
@@ -91,6 +97,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 SanchariPasswordField(controller: _password, validator: Validators.password),
                 SanchariPasswordField(
                   label: 'Confirm password',
+                  textInputAction: TextInputAction.done,
                   controller: _confirm,
                   validator: (v) => Validators.confirmPassword(v, _password.text),
                 ),

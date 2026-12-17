@@ -24,12 +24,7 @@ class _SurfaceState extends State<SanchariSurfaceCard> {
       scale: _pressed && !still ? 0.98 : 1,
       duration: still ? Duration.zero : AppMotion.fast,
       curve: AppMotion.curve,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          boxShadow: AppElevation.soft,
-        ),
-        child: Card(
+      child: Card(
           clipBehavior: Clip.antiAlias,
           child: widget.onTap == null
               ? content
@@ -39,7 +34,6 @@ class _SurfaceState extends State<SanchariSurfaceCard> {
                   child: content,
                 ),
         ),
-      ),
     );
   }
 }

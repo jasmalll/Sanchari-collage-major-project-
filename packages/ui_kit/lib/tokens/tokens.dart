@@ -3,15 +3,15 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
-  static const background = Color(0xFFF6F7F9), surface = Color(0xFFFFFFFF);
-  static const backgroundDark = Color(0xFF101316), surfaceDark = Color(0xFF1A1F24);
-  static const primary = Color(0xFF0F766E), primaryDark = Color(0xFF2DD4BF);
+  static const background = Color(0xFFF5F8FF), surface = Color(0xFFFFFFFF);
+  static const backgroundDark = Color(0xFF08132B), surfaceDark = Color(0xFF111F3D);
+  static const primary = Color(0xFF0B4FB3), primaryDark = Color(0xFF60B5FF);
   static const secondary = Color(0xFFB45309), secondaryDark = Color(0xFFFBBF24);
-  static const text = Color(0xFF0F172A), textDark = Color(0xFFF8FAFC);
+  static const text = Color(0xFF0A1A44), textDark = Color(0xFFF8FAFC);
   static const muted = Color(0xFF475569), mutedDark = Color(0xFFCBD5E1);
-  static const border = Color(0xFFE6E8EC), borderDark = Color(0xFF262C33);
+  static const border = Color(0xFFDCE6F5), borderDark = Color(0xFF223458);
   /// Input outline: needs 3:1 against the surface, unlike decorative borders.
-  static const outline = Color(0xFF64748B);
+  static const outline = Color(0xFF6B7C9E);
   static const success = Color(0xFF166534), successDark = Color(0xFF86EFAC);
   static const warning = Color(0xFF92400E), warningDark = Color(0xFFFCD34D);
   static const error = Color(0xFFB91C1C), errorDark = Color(0xFFFCA5A5);
