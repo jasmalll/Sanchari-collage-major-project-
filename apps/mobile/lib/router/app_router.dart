@@ -21,6 +21,7 @@ import '../screens/profile/traveler_profile_screen.dart';
 import '../screens/shell/traveler_shell.dart';
 import '../screens/splash_screen.dart';
 import '../screens/traveler_home_screen.dart';
+import '../screens/trip_booking_screen.dart';
 import '../screens/trip_detail_screen.dart';
 import '../screens/trip_explore_screen.dart';
 import '../screens/wishlist_screen.dart';
@@ -124,7 +125,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/trips/:tripId',
         builder: (_, s) => TripDetailScreen(tripId: s.pathParameters['tripId']!),
         routes: [
-          GoRoute(path: 'book', builder: (_, _) => const BookingHookScreen()),
+          GoRoute(
+            path: 'book',
+            builder: (_, s) => TripBookingScreen(
+              tripId: s.pathParameters['tripId']!,
+              departureId: s.uri.queryParameters['departureId'],
+            ),
+          ),
         ],
       ),
       GoRoute(path: Routes.becomeOrganizer, builder: (_, _) => const OrganizerOnboardingScreen()),

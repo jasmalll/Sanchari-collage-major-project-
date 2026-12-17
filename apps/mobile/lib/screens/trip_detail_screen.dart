@@ -107,17 +107,3 @@ class _DetailState extends ConsumerState<TripDetailScreen> {
     );
   }
 }
-
-/// Route target that Phase 7 replaces with the booking flow.
-class BookingHookScreen extends StatelessWidget {
-  const BookingHookScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Book trip')),
-        body: const SanchariEmptyState(
-            icon: Icons.event_available,
-            title: 'Booking opens soon',
-            subtitle: 'Online booking arrives in the next release.'),
-      );
-}
