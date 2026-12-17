@@ -72,8 +72,14 @@ abstract final class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(minimumSize: min, shape: shape),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: d ? AppColors.surfaceDark : AppColors.surface,
+        elevation: 0,
+        indicatorColor: AppColors.secondary.withValues(alpha: 0.18),
+        labelTextStyle: WidgetStatePropertyAll(TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: d ? text : AppColors.primary)),
+      ),
       cardTheme: CardThemeData(
-        color: surface,
+        color: d ? surface : const Color(0xFFF5F9FF),
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(

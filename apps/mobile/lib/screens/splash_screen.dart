@@ -61,7 +61,7 @@ class SplashScreen extends ConsumerWidget {
                   SanchariFailure.from(profile.error!).isOffline,
             ),
             Expanded(child: Center(child: body)),
-            if (profile.hasError || profile.valueOrNull == null && profile.hasValue)
+            if (user != null && (profile.hasError || profile.valueOrNull == null && profile.hasValue))
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: SanchariGhostButton(
@@ -105,4 +105,3 @@ class _LoadingState extends State<_Loading> {
         child: BrandScene(key: ValueKey(_slow), travel: _slow),
       );
 }
-

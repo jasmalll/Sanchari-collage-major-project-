@@ -73,7 +73,13 @@ class SanchariEmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: AppSpacing.sm,
             children: [
-              ExcludeSemantics(child: Icon(icon, size: 48)),
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: 48,
+                  backgroundColor: AppColors.secondary.withValues(alpha: 0.12),
+                  child: Icon(icon, size: 40, color: AppColors.secondary),
+                ),
+              ),
               Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
               Text(subtitle, textAlign: TextAlign.center),
               if (actionLabel != null && onAction != null) SanchariPrimaryButton(label: actionLabel!, onPressed: onAction),

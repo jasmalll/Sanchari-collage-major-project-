@@ -62,12 +62,29 @@ class _ExploreScreenState extends ConsumerState<TripExploreScreen> {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           SanchariSearchField(hint: 'Search trips', onChanged: _search),
+          const SizedBox(height: AppSpacing.sm),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(spacing: AppSpacing.sm, children: [
+              for (final e in _sortLabels.entries)
+                ChoiceChip(
+                  label: Text(e.value),
+                  selected: filter.sort == e.key,
+                  onSelected: (_) => ref.read(tripFilterProvider.notifier).state = TripSearchFilter(
+                      query: filter.query,
+                      destination: filter.destination,
+                      minPrice: filter.minPrice,
+                      maxPrice: filter.maxPrice,
+                      sort: e.key),
+                ),
+            ]),
+          ),
           Wrap(spacing: AppSpacing.sm, children: [
             if (filter.destination.isNotEmpty) Chip(label: Text(filter.destination)),
             if (filter.minPrice != null) Chip(label: Text('Min ${formatInr(filter.minPrice!)}')),
             if (filter.maxPrice != null) Chip(label: Text('Max ${formatInr(filter.maxPrice!)}')),
-            Chip(label: Text(_sortLabels[filter.sort]!)),
           ]),
+          const SizedBox(height: AppSpacing.sm),
           ...results.when(
             skipLoadingOnReload: false,
             loading: () => const [SanchariShimmerSkeleton.card()],

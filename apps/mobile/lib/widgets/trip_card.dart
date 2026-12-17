@@ -36,26 +36,52 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const fallback = Center(child: Icon(Icons.landscape, size: 48));
     final url = trip.coverImageUrl;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push('/trips/${trip.id}'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: url == null
-                  ? fallback
-                  : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
-            ),
-            ListTile(
-              title: Text(trip.title),
-              subtitle: Text('${trip.destination} · ${trip.durationDays} ${trip.durationDays == 1 ? 'day' : 'days'}\nFrom ${formatInr(trip.basePrice)}',
-                  style: AppTypography.tabular(Theme.of(context).textTheme.bodyMedium)),
-              trailing: WishlistButton(trip.id),
-            ),
-          ],
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.push('/trips/${trip.id}'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Stack(children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: url == null
+                      ? fallback
+                      : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
+                ),
+                Positioned(
+                  top: AppSpacing.sm,
+                  right: AppSpacing.sm,
+                  child: Material(
+                    color: theme.colorScheme.surface,
+                    shape: const CircleBorder(),
+                    child: WishlistButton(trip.id),
+                  ),
+                ),
+              ]),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSpacing.xs,
+                  children: [
+                    Text(trip.title, style: theme.textTheme.titleMedium),
+                    Row(spacing: AppSpacing.xs, children: [
+                      const Icon(Icons.location_on_outlined, size: 16),
+                      Expanded(
+                        child: Text('${trip.destination} · ${trip.durationDays} ${trip.durationDays == 1 ? 'day' : 'days'}'),
+                      ),
+                    ]),
+                    Text('From ${formatInr(trip.basePrice)}', style: AppTypography.tabular(theme.textTheme.titleMedium)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

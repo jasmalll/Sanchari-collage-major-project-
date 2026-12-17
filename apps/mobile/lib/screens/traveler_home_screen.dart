@@ -35,6 +35,8 @@ class TravelerHomeScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
+            Text('Where to next?', style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: AppSpacing.md),
             Card(
               child: ListTile(
                 leading: const Icon(Icons.search),
@@ -42,8 +44,12 @@ class TravelerHomeScreen extends ConsumerWidget {
                 onTap: () => context.go(Routes.explore),
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text('Featured trips', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.lg),
+            Row(children: [
+              Expanded(child: Text('Featured trips', style: Theme.of(context).textTheme.titleMedium)),
+              SanchariGhostButton(label: 'See all', onPressed: () => context.go(Routes.explore)),
+            ]),
+            const SizedBox(height: AppSpacing.sm),
             ...featured.when(
               loading: () => const [SanchariShimmerSkeleton.card()],
               error: (_, _) => [

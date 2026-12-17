@@ -118,24 +118,40 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        Row(
-          spacing: AppSpacing.md,
-          children: [
-            CircleAvatar(
-              radius: 32,
-              child: Text(display[0].toUpperCase(), style: theme.textTheme.headlineSmall),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(display, style: theme.textTheme.titleMedium),
-                  if (p.email != null) Text(p.email!),
-                ],
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+          ),
+          child: Row(
+            spacing: AppSpacing.md,
+            children: [
+              CircleAvatar(
+                radius: 32,
+                backgroundColor: AppColors.secondary,
+                child: Text(display[0].toUpperCase(),
+                    style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
               ),
-            ),
-            SanchariStatusBadge(p.isActive ? 'verified' : p.status),
-          ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSpacing.xs,
+                  children: [
+                    Text(display, style: theme.textTheme.titleMedium?.copyWith(color: Colors.white)),
+                    if (p.email != null) Text(p.email!, style: const TextStyle(color: Colors.white70)),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surface,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                      ),
+                      child: SanchariStatusBadge(p.isActive ? 'verified' : p.status),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.lg),
         Form(

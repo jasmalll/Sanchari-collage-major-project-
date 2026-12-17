@@ -3,13 +3,13 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
-  static const background = Color(0xFFF5F8FF), surface = Color(0xFFFFFFFF);
+  static const background = Color(0xFFFFFFFF), surface = Color(0xFFFFFFFF);
   static const backgroundDark = Color(0xFF08132B), surfaceDark = Color(0xFF111F3D);
-  static const primary = Color(0xFF0B4FB3), primaryDark = Color(0xFF60B5FF);
-  static const secondary = Color(0xFFB45309), secondaryDark = Color(0xFFFBBF24);
-  static const text = Color(0xFF0A1A44), textDark = Color(0xFFF8FAFC);
-  static const muted = Color(0xFF475569), mutedDark = Color(0xFFCBD5E1);
-  static const border = Color(0xFFDCE6F5), borderDark = Color(0xFF223458);
+  static const primary = Color(0xFF0B1F3A), primaryDark = Color(0xFF3B9EFF);
+  static const secondary = Color(0xFF3B9EFF), secondaryDark = Color(0xFF3B9EFF);
+  static const text = Color(0xFF14243A), textDark = Color(0xFFF8FAFC);
+  static const muted = Color(0xFF718096), mutedDark = Color(0xFFCBD5E1);
+  static const border = Color(0xFFE3ECF8), borderDark = Color(0xFF223458);
   /// Input outline: needs 3:1 against the surface, unlike decorative borders.
   static const outline = Color(0xFF6B7C9E);
   static const success = Color(0xFF166534), successDark = Color(0xFF86EFAC);
