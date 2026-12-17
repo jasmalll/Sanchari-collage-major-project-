@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 
 import 'app.dart';
+import 'router/app_router.dart';
+import 'services/onboarding_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,5 +18,9 @@ Future<void> main() async {
     setupError = 'Could not initialise Supabase: $e';
   }
 
-  runApp(ProviderScope(child: SanchariApp(setupError: setupError)));
+  final seen = await loadOnboardingSeen();
+  runApp(ProviderScope(
+    overrides: [onboardingSeenProvider.overrideWith((ref) => seen)],
+    child: SanchariApp(setupError: setupError),
+  ));
 }

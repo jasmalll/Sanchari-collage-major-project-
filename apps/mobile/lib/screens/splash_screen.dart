@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
+
+import '../widgets/brand_scenes.dart';
 
 /// Shown while the session is restored and the profile row is loaded.
 /// Navigation itself is decided by the router redirect (see redirect.dart).
@@ -42,6 +46,12 @@ class SplashScreen extends ConsumerWidget {
       }
     }
 
+    final failed = user != null && (profile.hasError || profile.hasValue && profile.value == null);
+    if (!failed) {
+      // The travel scene appears only when loading is genuinely slow.
+      return const Scaffold(body: _Loading());
+    }
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -64,4 +74,34 @@ class SplashScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _Loading extends StatefulWidget {
+  const _Loading();
+
+  @override
+  State<_Loading> createState() => _LoadingState();
+}
+
+class _LoadingState extends State<_Loading> {
+  late final Timer _timer;
+  bool _slow = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(milliseconds: 900), () => setState(() => _slow = true));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 500),
+        child: BrandScene(key: ValueKey(_slow), travel: _slow),
+      );
 }

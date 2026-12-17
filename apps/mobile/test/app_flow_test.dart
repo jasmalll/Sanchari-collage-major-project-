@@ -23,9 +23,9 @@ void main() {
 
   testWidgets('unauthenticated user lands on onboarding, then login', (t) async {
     await pumpApp(t, signedOut());
-    expect(find.text('Discover journeys'), findsOneWidget);
+    expect(find.text('Your Next Adventure Awaits!'), findsOneWidget);
 
-    await t.tap(find.text('Skip'));
+    await t.tap(find.text('Get Started'));
     await t.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);
   });
@@ -68,7 +68,7 @@ void main() {
 
   testWidgets('login form validates before calling Supabase', (t) async {
     await pumpApp(t, signedOut());
-    await t.tap(find.text('Skip'));
+    await t.tap(find.text('Get Started'));
     await t.pumpAndSettle();
     await t.tap(find.text('Sign in'));
     await t.pump();
