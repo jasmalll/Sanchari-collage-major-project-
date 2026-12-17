@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,6 +157,14 @@ class _Header extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             SelectableText(booking.bookingReference),
+            IconButton(
+              tooltip: 'Copy booking reference',
+              icon: const Icon(Icons.copy, size: 18),
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: booking.bookingReference));
+                if (context.mounted) SanchariToast.info(context, 'Booking reference copied.');
+              },
+            ),
             SanchariStatusBadge(booking.status),
           ],
         ),
@@ -185,7 +194,10 @@ class _Timeline extends StatelessWidget {
         for (final (status, date, remarks) in steps)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.check_circle_outline),
+            leading: Icon(
+              SanchariStatusBadge.iconFor(status),
+              color: SanchariStatusBadge.colorFor(status, Theme.of(context).brightness),
+            ),
             title: Text(_words(status)),
             subtitle: Text([
               BookingDetailBundle.formatDateTime(date),
@@ -210,11 +222,13 @@ class _Travelers extends StatelessWidget {
           for (final t in travelers)
             Card(
               child: ListTile(
-                leading: const Icon(Icons.person_outline),
+                leading: CircleAvatar(
+                  child: Text(t.fullName.trim().isEmpty ? '?' : t.fullName.trim()[0].toUpperCase()),
+                ),
                 title: Text(t.fullName),
                 subtitle: Text([
                   'Age: ${t.age ?? 'Not provided'}',
-                  'Gender: ${t.gender ?? 'Not provided'}',
+                  'Gender: ${t.gender == null ? 'Not provided' : _words(t.gender!)}',
                   'Phone: ${t.phone ?? 'Not provided'}',
                 ].join('\n')),
               ),

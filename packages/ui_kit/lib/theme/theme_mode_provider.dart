@@ -5,6 +5,8 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   @override
   ThemeMode build() => ThemeMode.system;
 
+  void set(ThemeMode mode) => state = mode;
+
   /// [current] is the brightness on screen, so the first tap works in system mode.
   void toggle(Brightness current) =>
       state = current == Brightness.dark ? ThemeMode.light : ThemeMode.dark;

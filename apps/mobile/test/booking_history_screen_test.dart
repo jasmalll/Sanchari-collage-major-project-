@@ -34,13 +34,20 @@ void main() {
     expect(find.text('No bookings here'), findsOneWidget);
   });
 
+  testWidgets('card labels the amount by status', (tester) async {
+    await tester.pumpWidget(app(() async => [item('confirmed')]));
+    await tester.pumpAndSettle();
+    expect(find.text('Total paid'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
   testWidgets('tabs filter by status', (tester) async {
     await tester.pumpWidget(
         app(() async => [item('confirmed'), item('cancelled')]));
     await tester.pumpAndSettle();
     expect(find.text('SN-confirmed'), findsOneWidget);
     expect(find.text('SN-cancelled'), findsNothing);
-    await tester.tap(find.text('Cancelled'));
+    await tester.tap(find.text('Cancelled (1)'));
     await tester.pumpAndSettle();
     expect(find.text('SN-cancelled'), findsOneWidget);
   });

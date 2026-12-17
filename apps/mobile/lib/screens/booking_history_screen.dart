@@ -12,16 +12,32 @@ class BookingHistoryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bookings = ref.watch(myBookingsProvider);
+    String label(String name, BookingTab tab) {
+      final items = bookings.valueOrNull;
+      if (items == null) return name;
+      final count = items.where((b) => b.tabAt(DateTime.now()) == tab).length;
+      return '$name ($count)';
+    }
+
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('My bookings'),
-          bottom: const TabBar(tabs: [
-            Tab(text: 'Upcoming'),
-            Tab(text: 'Completed'),
-            Tab(text: 'Cancelled'),
-          ]),
+          bottom: TabBar(
+            dividerColor: Colors.transparent,
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicatorPadding: const EdgeInsets.all(AppSpacing.xs),
+            indicator: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+            ),
+            tabs: [
+              for (final (i, name) in const ['Upcoming', 'Completed', 'Cancelled'].indexed)
+                Tab(text: label(name, BookingTab.values[i])),
+            ],
+          ),
         ),
         body: bookings.when(
           loading: () => const SanchariShimmerSkeleton.list(),
@@ -60,31 +76,40 @@ class _BookingList extends ConsumerWidget {
         itemCount: items.length,
         itemBuilder: (context, i) {
           final b = items[i];
-          return Card(
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
+          Widget meta(IconData icon, String text) => Row(spacing: AppSpacing.sm, children: [
+                Icon(icon, size: 16),
+                Expanded(child: Text(text, style: AppTypography.tabular(null))),
+              ]);
+          final theme = Theme.of(context);
+          return Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: SanchariSurfaceCard(
               onTap: () => context.go('${Routes.bookings}/${b.id}'),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(spacing: 8, runSpacing: 4, children: [
-                      Text(b.reference),
-                      SanchariStatusBadge(b.status),
-                    ]),
-                    const SizedBox(height: 8),
-                    Text(b.title, style: Theme.of(context).textTheme.titleMedium),
-                    Text(b.destination),
-                    Text(b.formattedDates),
-                    Text('Seats: ${b.seats}'),
-                    Text(
-                      b.formattedTotal,
-                      style: const TextStyle(
-                          fontFeatures: [FontFeature.tabularFigures()]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.sm, children: [
+                    Text(b.reference, style: AppTypography.tabular(theme.textTheme.bodySmall)),
+                    SanchariStatusBadge(b.status),
+                  ]),
+                  Text(b.title, style: theme.textTheme.titleMedium),
+                  meta(Icons.location_on_outlined, b.destination),
+                  meta(Icons.calendar_today_outlined, b.formattedDates),
+                  meta(Icons.people_outline, 'Seats: ${b.seats}'),
+                  const Divider(height: 1),
+                  Row(spacing: AppSpacing.sm, children: [
+                    Expanded(
+                      child: Text(switch (b.status) {
+                        'confirmed' => 'Total paid',
+                        'pending_payment' => 'Amount due',
+                        _ => 'Total',
+                      }),
                     ),
-                  ],
-                ),
+                    Text(b.formattedTotal, style: AppTypography.tabular(theme.textTheme.titleMedium)),
+                    const Icon(Icons.chevron_right),
+                  ]),
+                ],
               ),
             ),
           );

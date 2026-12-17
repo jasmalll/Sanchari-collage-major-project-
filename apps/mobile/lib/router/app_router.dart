@@ -69,7 +69,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     }
   });
 
+  final root = GlobalKey<NavigatorState>();
   return GoRouter(
+    navigatorKey: root,
     initialLocation: Routes.splash,
     refreshListenable: refresh,
     redirect: (context, state) => resolveRedirect(state.matchedLocation, refresh.state),
@@ -102,11 +104,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: ':bookingId',
+                  parentNavigatorKey: root,
                   builder: (_, s) => BookingDetailScreen(
                       bookingId: s.pathParameters['bookingId']!),
                   routes: [
                     GoRoute(
                       path: 'pay',
+                      parentNavigatorKey: root,
                       builder: (_, s) => PaymentScreen(
                           bookingId: s.pathParameters['bookingId']!),
                     ),

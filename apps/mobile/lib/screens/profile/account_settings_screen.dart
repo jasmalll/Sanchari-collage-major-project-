@@ -56,21 +56,22 @@ class _AccountSettingsScreenState extends ConsumerState<AccountSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(title: const Text('Account settings')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              secondary: const Icon(Icons.dark_mode_outlined),
-              title: const Text('Dark mode'),
-              value: dark,
-              onChanged: (_) => ref
-                  .read(themeModeProvider.notifier)
-                  .toggle(Theme.of(context).brightness),
+            Text('Theme', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedButton<ThemeMode>(
+              segments: const [
+                ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                ButtonSegment(value: ThemeMode.system, label: Text('System')),
+              ],
+              selected: {ref.watch(themeModeProvider)},
+              onSelectionChanged: (v) => ref.read(themeModeProvider.notifier).set(v.first),
             ),
             const Divider(),
             const SizedBox(height: AppSpacing.sm),

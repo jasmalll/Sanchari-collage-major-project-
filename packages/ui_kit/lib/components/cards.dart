@@ -54,12 +54,21 @@ class SanchariStatusBadge extends StatelessWidget {
     final d = b == Brightness.dark;
     return switch (status.toLowerCase()) {
       'confirmed' || 'completed' || 'approved' || 'published' || 'verified' || 'paid' => d ? AppColors.successDark : AppColors.success,
-      'pending' || 'pending_review' || 'in_review' || 'submitted' => d ? AppColors.warningDark : AppColors.warning,
+      'pending' || 'pending_payment' || 'pending_review' || 'in_review' || 'submitted' => d ? AppColors.warningDark : AppColors.warning,
       'cancelled' || 'rejected' || 'failed' || 'expired' || 'suspended' => d ? AppColors.errorDark : AppColors.error,
       'refunded' => d ? AppColors.infoDark : AppColors.info,
       _ => d ? AppColors.mutedDark : AppColors.muted,
     };
   }
+
+  static IconData iconFor(String status) => switch (status.toLowerCase()) {
+        'pending_payment' => Icons.hourglass_top,
+        'confirmed' || 'completed' || 'approved' => Icons.check_circle,
+        'expired' => Icons.timer_off_outlined,
+        'cancelled' || 'rejected' => Icons.cancel_outlined,
+        'refunded' => Icons.undo,
+        _ => Icons.info_outline,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +84,10 @@ class SanchariStatusBadge extends StatelessWidget {
           color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
-        child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color, fontWeight: FontWeight.w600)),
+        child: Row(mainAxisSize: MainAxisSize.min, spacing: AppSpacing.xs, children: [
+          Icon(iconFor(status), size: 14, color: color),
+          Flexible(child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color, fontWeight: FontWeight.w600))),
+        ]),
       ),
     );
   }
