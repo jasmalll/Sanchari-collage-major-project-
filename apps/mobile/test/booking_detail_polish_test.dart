@@ -13,9 +13,9 @@ BookingDetailBundle bundle({
   String status = 'confirmed',
   Duration? hold,
   num discount = 0,
-  List> history = const [],
-  List> travelers = const [],
-  List>? images,
+  List<Map<String, dynamic>> history = const [],
+  List<Map<String, dynamic>> travelers = const [],
+  List<Map<String, dynamic>>? images,
 }) =>
     BookingDetailBundle.fromJson({
       'id': 'b1',
