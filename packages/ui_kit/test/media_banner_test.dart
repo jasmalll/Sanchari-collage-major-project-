@@ -49,7 +49,7 @@ void main() {
   });
 
   testWidgets('dashed divider renders one pixel tall', (t) async {
-    await pump(t, const SanchariDashedDivider());
+    await pump(t, const Center(child: SanchariDashedDivider()));
     expect(t.getSize(find.byType(SanchariDashedDivider)).height, 1);
   });
 
