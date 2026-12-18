@@ -13,9 +13,9 @@ BookingDetailBundle bundle({
   String status = 'confirmed',
   Duration? hold,
   num discount = 0,
-  List<Map<String, dynamic>> history = const [],
-  List<Map<String, dynamic>> travelers = const [],
-  List<Map<String, dynamic>>? images,
+  List> history = const [],
+  List> travelers = const [],
+  List>? images,
 }) =>
     BookingDetailBundle.fromJson({
       'id': 'b1',
@@ -39,7 +39,7 @@ BookingDetailBundle bundle({
       'trips': {
         'title': 'Hampi Weekend',
         'destination': 'Hampi',
-        if (images != null) 'trip_images': images,
+        'trip_images': ?images,
       },
       'booking_travelers': travelers,
       'booking_status_history': history,
@@ -63,9 +63,9 @@ Map<String, dynamic> traveler(
       'id': id,
       'booking_id': 'b1',
       'full_name': name,
-      if (age != null) 'age': age,
-      if (gender != null) 'gender': gender,
-      if (phone != null) 'phone': phone,
+      'age': ?age,
+      'gender': ?gender,
+      'phone': ?phone,
     };
 
 Widget app(BookingDetailBundle data, {ThemeData? theme}) => ProviderScope(
