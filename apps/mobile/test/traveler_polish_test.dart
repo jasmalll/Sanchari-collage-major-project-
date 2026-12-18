@@ -61,6 +61,7 @@ Future<void> pumpScreen(
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(t.view.reset);
+  await t.pumpWidget(const SizedBox());
   await t.pumpWidget(ProviderScope(
     overrides: [
       currentAuthUserProvider.overrideWithValue(fakeUser()),
@@ -247,7 +248,7 @@ void main() {
 
     testWidgets('detail shows photo counter, tabular seats and price bar', (t) async {
       await pumpScreen(t, const TripDetailScreen(tripId: 't'),
-          [tripDetailProvider.overrideWith((ref, id) async => detailBundle())]);
+          [tripDetailProvider.overrideWith((ref, id) async => detailBundle())], size: const Size(390, 1800));
       expect(find.text('1 / 2'), findsOneWidget);
       expect(find.text('1 seat available'), findsOneWidget);
       expect(isTabular(t, find.text('1 seat available')), isTrue);
