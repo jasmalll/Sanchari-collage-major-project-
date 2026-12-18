@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
 
+import '../widgets/booking_detail_widgets.dart';
+import '../widgets/payment_receipt_card.dart';
+
 class PaymentScreen extends ConsumerStatefulWidget {
   const PaymentScreen({super.key, required this.bookingId});
 
@@ -94,14 +97,12 @@ class _PaymentState extends ConsumerState<PaymentScreen> {
       );
 
   Widget _success(PaymentConfirmationResult r) => _page([
-        const Center(child: SanchariStatusBadge('confirmed')),
-        if (ref.read(paymentRepositoryProvider).isSimulated)
-          const Text('Simulated only: no payment or booking change was saved.'),
-        Text('Booking ${r.bookingReference}'),
-        Text('Payment ${r.paymentId}'),
-        Text('Paid ${formatInr(r.amount)}',
-            style: AppTypography.tabular(
-                Theme.of(context).textTheme.headlineSmall)),
+        PaymentReceiptCard(
+          bookingReference: r.bookingReference,
+          paymentReference: r.paymentId,
+          amount: r.amount,
+          simulated: ref.read(paymentRepositoryProvider).isSimulated,
+        ),
         SanchariPrimaryButton(
           label: 'View booking',
           onPressed: () => context.go('/bookings/${r.bookingId}'),
@@ -111,41 +112,85 @@ class _PaymentState extends ConsumerState<PaymentScreen> {
       ]);
 
   Widget _checkout(BookingDetailBundle bundle) {
+    final theme = Theme.of(context);
     final b = bundle.booking;
     final left =
         b.holdExpiresAt?.difference(DateTime.now()) ?? Duration.zero;
     final pending = b.status == 'pending_payment';
-    final active = pending && !left.isNegative && left > Duration.zero;
+    final active = pending && left > Duration.zero;
     String two(int n) => n.toString().padLeft(2, '0');
     String day(DateTime d) => '${two(d.day)}/${two(d.month)}/${d.year}';
     final departure = bundle.departure;
+    Widget meta(IconData icon, String text) => Row(
+          spacing: AppSpacing.sm,
+          children: [
+            Icon(icon, size: 16, color: theme.colorScheme.onSurfaceVariant),
+            Expanded(child: Text(text)),
+          ],
+        );
     return _page([
       SanchariSurfaceCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.sm,
           children: [
-            Text(bundle.tripTitle,
-                style: Theme.of(context).textTheme.titleMedium),
-            Text('Booking ${b.bookingReference}'),
+            Text(bundle.tripTitle, style: theme.textTheme.titleMedium),
+            meta(Icons.confirmation_number_outlined,
+                'Booking ${b.bookingReference}'),
             if (departure != null)
-              Text(departure.endDate == null
-                  ? day(departure.startDate)
-                  : '${day(departure.startDate)} to ${day(departure.endDate!)}'),
-            Text('Seats: ${b.seatsCount}'),
-            Text(formatInr(b.totalAmount),
-                style: AppTypography.tabular(
-                    Theme.of(context).textTheme.headlineSmall)),
+              meta(
+                Icons.calendar_today_outlined,
+                departure.endDate == null
+                    ? day(departure.startDate)
+                    : '${day(departure.startDate)} to ${day(departure.endDate!)}',
+              ),
+            meta(Icons.people_outline, 'Seats: ${b.seatsCount}'),
+            Divider(
+              height: AppSpacing.md,
+              thickness: 0.5,
+              color: theme.colorScheme.outlineVariant,
+            ),
+            Row(
+              spacing: AppSpacing.sm,
+              children: [
+                Expanded(child: Text('Total', style: theme.textTheme.labelLarge)),
+                Text(formatInr(b.totalAmount),
+                    style: AppTypography.tabular(theme.textTheme.headlineSmall)),
+              ],
+            ),
             if (active)
-              Text('Time left ${two(left.inMinutes)}:${two(left.inSeconds % 60)}',
-                  style: AppTypography.tabular(
-                      Theme.of(context).textTheme.titleMedium)),
+              Row(
+                spacing: AppSpacing.sm,
+                children: [
+                  Icon(Icons.timer_outlined,
+                      size: 16, color: theme.colorScheme.onSurfaceVariant),
+                  const Expanded(child: Text('Time left')),
+                  Text(formatHoldRemaining(left),
+                      style: AppTypography.tabular(theme.textTheme.titleMedium)),
+                ],
+              ),
           ],
         ),
       ),
       if (active) ...[
-        const Text('Sandbox / Test Mode. No real money is charged.'),
-        if (_error != null) Text(_error!, textAlign: TextAlign.center),
+        const SanchariInfoBanner(
+          icon: Icons.science_outlined,
+          label: 'Sandbox / Test Mode',
+          message: 'No real money is charged.',
+        ),
+        if (_busy)
+          const SanchariInfoBanner(
+            label: 'Processing payment',
+            message: 'Please keep this screen open.',
+            showProgress: true,
+          ),
+        if (_error != null)
+          SanchariInfoBanner(
+            icon: Icons.error_outline,
+            tone: SanchariBannerTone.error,
+            label: 'Payment not completed',
+            message: _error,
+          ),
         SanchariPrimaryButton(
           label: _error == null ? 'Simulate successful payment' : 'Retry Payment',
           isLoading: _busy,
@@ -156,12 +201,19 @@ class _PaymentState extends ConsumerState<PaymentScreen> {
           onPressed: _busy ? null : () => _pay(b, false),
         ),
       ] else ...[
-        Center(child: SanchariStatusBadge(pending ? 'expired' : b.status)),
-        Text(
-          pending || b.status == 'expired'
-              ? 'Your seat hold has expired. Payment is disabled.'
-              : 'This booking is not awaiting payment.',
-          textAlign: TextAlign.center,
+        SanchariSurfaceCard(
+          child: Column(
+            spacing: AppSpacing.sm,
+            children: [
+              SanchariStatusBadge(pending ? 'expired' : b.status),
+              Text(
+                pending || b.status == 'expired'
+                    ? 'Your seat hold has expired. Payment is disabled.'
+                    : 'This booking is not awaiting payment.',
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
         SanchariPrimaryButton(
           label: 'Back to trip',

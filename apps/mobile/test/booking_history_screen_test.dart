@@ -41,6 +41,34 @@ void main() {
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
   });
 
+  testWidgets('card shows a fallback thumbnail without a cover', (tester) async {
+    await tester.pumpWidget(app(() async => [item('confirmed')]));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('cover-fallback')), findsOneWidget);
+  });
+
+  testWidgets('card falls back when the thumbnail fails to load', (tester) async {
+    final withCover = BookingSummaryItem.fromJson({
+      'id': 'c',
+      'booking_reference': 'SN-c',
+      'status': 'confirmed',
+      'seats_count': 1,
+      'total_amount': 100,
+      'trips': {
+        'title': 'Hampi',
+        'destination': 'Hampi',
+        'trip_images': [
+          {'image_url': 'https://example.invalid/c.jpg', 'is_cover': true},
+        ],
+      },
+    });
+    expect(withCover.coverImageUrl, 'https://example.invalid/c.jpg');
+    await tester.pumpWidget(app(() async => [withCover]));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('cover-fallback')), findsOneWidget);
+    expect(find.text('Hampi'), findsNWidgets(2));
+  });
+
   testWidgets('tabs filter by status', (tester) async {
     await tester.pumpWidget(
         app(() async => [item('confirmed'), item('cancelled')]));

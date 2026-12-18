@@ -89,11 +89,41 @@ class _BookingList extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpacing.sm,
                 children: [
-                  Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppSpacing.sm, children: [
-                    Text(b.reference, style: AppTypography.tabular(theme.textTheme.bodySmall)),
-                    SanchariStatusBadge(b.status),
-                  ]),
-                  Text(b.title, style: theme.textTheme.titleMedium),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.md,
+                    children: [
+                      SizedBox.square(
+                        dimension: 72,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          child: SanchariCoverImage(
+                            url: b.coverImageUrl,
+                            semanticLabel: b.title,
+                            iconSize: 28,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: AppSpacing.xs,
+                          children: [
+                            Wrap(
+                              spacing: AppSpacing.sm,
+                              runSpacing: AppSpacing.xs,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(b.reference, style: AppTypography.tabular(theme.textTheme.bodySmall)),
+                                SanchariStatusBadge(b.status),
+                              ],
+                            ),
+                            Text(b.title, style: theme.textTheme.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                   meta(Icons.location_on_outlined, b.destination),
                   meta(Icons.calendar_today_outlined, b.formattedDates),
                   meta(Icons.people_outline, 'Seats: ${b.seats}'),

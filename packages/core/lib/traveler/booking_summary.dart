@@ -1,10 +1,15 @@
 import 'package:intl/intl.dart';
 
+import 'trip_cover.dart';
+
 enum BookingTab { upcoming, completed, cancelledOrExpired }
 
 class BookingSummaryItem {
-  BookingSummaryItem.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as String,
+  /// [imageUrl] turns a `trip_images.storage_path` into a public URL.
+  BookingSummaryItem.fromJson(
+    Map<String, dynamic> j, {
+    String Function(String path)? imageUrl,
+  })  : id = j['id'] as String,
         reference = j['booking_reference'] as String,
         status = j['status'] as String,
         seats = (j['seats_count'] as num).toInt(),
@@ -14,6 +19,8 @@ class BookingSummaryItem {
         destination = (j['trips'] as Map<String, dynamic>?)?['destination']
                 as String? ??
             '',
+        coverImageUrl = resolveTripCoverUrl(
+            embeddedRows(j['trips']).firstOrNull, imageUrl),
         startDate = _date(j, 'start_date'),
         endDate = _date(j, 'end_date');
 
@@ -27,6 +34,9 @@ class BookingSummaryItem {
   final double total;
   final String title;
   final String destination;
+
+  /// Null when the trip has no image; callers show a fallback.
+  final String? coverImageUrl;
   final DateTime? startDate;
   final DateTime? endDate;
 

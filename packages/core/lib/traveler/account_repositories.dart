@@ -19,7 +19,10 @@ class TravelerBookingRepository {
         .select('*, trips(title, destination, trip_images(*)), trip_departures(*)')
         .eq('user_id', userId)
         .order('created_at', ascending: false);
-    return rows.map(BookingSummaryItem.fromJson).toList();
+    final imageUrl = _client.storage.from('trip-images').getPublicUrl;
+    return rows
+        .map((row) => BookingSummaryItem.fromJson(row, imageUrl: imageUrl))
+        .toList();
   }
 
   Future<BookingDetailBundle> fetchBookingDetail(String bookingId) async {

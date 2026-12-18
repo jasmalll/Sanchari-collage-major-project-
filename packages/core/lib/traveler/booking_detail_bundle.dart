@@ -2,13 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
 import '../models/models.dart';
+import 'trip_cover.dart';
 
-/// PostgREST returns an embedded relation as an object, a list or null.
-List<Map<String, dynamic>> _rows(Object? value) => switch (value) {
-      null => const [],
-      final Map<String, dynamic> row => [row],
-      _ => (value as List<dynamic>).cast<Map<String, dynamic>>(),
-    };
+List<Map<String, dynamic>> _rows(Object? value) => embeddedRows(value);
 
 /// Everything the booking detail screen shows.
 @immutable
@@ -35,7 +31,7 @@ class BookingDetailBundle {
       booking: Booking.fromJson(j),
       tripTitle: trip?['title'] as String? ?? 'Trip unavailable',
       tripDestination: trip?['destination'] as String? ?? '',
-      tripCoverUrl: _coverUrl(trip, imageUrl),
+      tripCoverUrl: resolveTripCoverUrl(trip, imageUrl),
       departure: departure == null ? null : TripDeparture.fromJson(departure),
       travelers: List.unmodifiable(
           _rows(j['booking_travelers']).map(BookingTraveler.fromJson)),
@@ -46,23 +42,6 @@ class BookingDetailBundle {
       payments:
           List.unmodifiable(_rows(j['payments']).map(Payment.fromJson)),
     );
-  }
-
-  static String? _coverUrl(
-    Map<String, dynamic>? trip,
-    String Function(String path)? imageUrl,
-  ) {
-    if (trip == null) return null;
-    final images = _rows(trip['trip_images']).toList()
-      ..sort((a, b) => ((a['sort_order'] as num?) ?? 0)
-          .compareTo((b['sort_order'] as num?) ?? 0));
-    if (images.isEmpty) return trip['cover_image_url'] as String?;
-    final cover = images.firstWhere((i) => i['is_cover'] == true,
-        orElse: () => images.first);
-    final direct = cover['image_url'] as String?;
-    if (direct != null && direct.isNotEmpty) return direct;
-    final path = cover['storage_path'] as String?;
-    return path == null ? null : imageUrl?.call(path);
   }
 
   final Booking booking;
