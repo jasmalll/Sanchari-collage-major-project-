@@ -5,6 +5,7 @@ import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
 
 import '../../router/routes.dart';
+import '../../widgets/async_states.dart';
 
 class TravelerProfileScreen extends ConsumerWidget {
   const TravelerProfileScreen({super.key});
@@ -24,9 +25,12 @@ class TravelerProfileScreen extends ConsumerWidget {
             ),
             Expanded(
               child: profile.when(
-                loading: () => const Padding(
-                  padding: EdgeInsets.all(AppSpacing.md),
-                  child: SanchariShimmerSkeleton.list(count: 4),
+                loading: () => const ContentColumn(
+                  maxWidth: 560,
+                  child: Padding(
+                    padding: EdgeInsets.all(AppSpacing.md),
+                    child: SanchariShimmerSkeleton.profile(),
+                  ),
                 ),
                 error: (e, _) => SanchariErrorState(
                   message: SanchariFailure.from(e).message,
@@ -115,31 +119,43 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
     final display = (p.fullName?.trim().isNotEmpty ?? false) ? p.fullName!.trim() : 'Traveler';
     final organizerTile = _organizerEntry(p, widget.organizer);
 
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: [
-        Container(
+    final dark = theme.brightness == Brightness.dark;
+    final sections = <Widget>[
+      Semantics(
+        container: true,
+        label: 'Signed in as $display${p.email == null ? '' : ', ${p.email}'}',
+        child: Container(
           padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
-            color: AppColors.primary,
+            color: dark ? AppColors.surfaceDark : AppColors.primary,
+            border: dark ? Border.all(color: AppColors.borderDark) : null,
             borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           child: Row(
             spacing: AppSpacing.md,
             children: [
-              CircleAvatar(
-                radius: 32,
-                backgroundColor: AppColors.secondary,
-                child: Text(display[0].toUpperCase(),
-                    style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: 32,
+                  backgroundColor: AppColors.secondary,
+                  child: Text(display[0].toUpperCase(),
+                      style: theme.textTheme.headlineSmall?.copyWith(color: AppColors.primary)),
+                ),
               ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.xs,
                   children: [
-                    Text(display, style: theme.textTheme.titleMedium?.copyWith(color: Colors.white)),
-                    if (p.email != null) Text(p.email!, style: const TextStyle(color: Colors.white70)),
+                    Text(display,
+                        style: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis),
+                    if (p.email != null)
+                      Text(p.email!,
+                          style: const TextStyle(color: Colors.white70),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis),
                     DecoratedBox(
                       decoration: BoxDecoration(
                         color: theme.colorScheme.surface,
@@ -153,8 +169,14 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        Form(
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.lg),
+        child: Text('Personal details', style: theme.textTheme.titleMedium),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.sm),
+        child: Form(
           key: _formKey,
           child: Column(
             spacing: AppSpacing.md,
@@ -173,21 +195,33 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        organizerTile,
-        const SizedBox(height: AppSpacing.sm),
-        SanchariSurfaceCard(
-          onTap: () => context.push(Routes.settings),
-          child: const ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.settings_outlined),
-            title: Text('Account settings'),
-            trailing: Icon(Icons.chevron_right),
-          ),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
+        child: Text('Account', style: theme.textTheme.titleMedium),
+      ),
+      organizerTile,
+      const SizedBox(height: AppSpacing.sm),
+      SanchariSurfaceCard(
+        onTap: () => context.push(Routes.settings),
+        child: const ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(Icons.settings_outlined),
+          title: Text('Account settings'),
+          trailing: Icon(Icons.chevron_right),
         ),
-        const SizedBox(height: AppSpacing.md),
-        SanchariSecondaryButton(label: 'Log out', icon: Icons.logout, onPressed: _logout),
-      ],
+      ),
+      const SizedBox(height: AppSpacing.md),
+      SanchariSecondaryButton(label: 'Log out', icon: Icons.logout, onPressed: _logout),
+    ];
+
+    return ContentColumn(
+      maxWidth: 560,
+      child: ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        children: SanchariFadeSlideIn.stagger(sections),
+      ),
     );
   }
 

@@ -1,57 +1,80 @@
 import 'package:material_ui/material_ui.dart';
 import '../tokens/tokens.dart';
 import '../components/buttons.dart';
+import 'skeletons.dart';
 
-class SanchariShimmerSkeleton extends StatefulWidget {
-  const SanchariShimmerSkeleton.card({super.key}) : count = 1, height = 200;
-  const SanchariShimmerSkeleton.list({super.key, this.count = 3}) : height = 64;
+enum _SkeletonShape { block, tripCard, tile, detail, profile }
+
+/// Loading placeholder with a shimmer sweep. Use a shaped constructor so the
+/// skeleton matches the content that replaces it.
+///
+/// It never scrolls and never overflows: content taller than the space it is
+/// given is simply clipped.
+class SanchariShimmerSkeleton extends StatelessWidget {
+  const SanchariShimmerSkeleton.card({super.key})
+      : count = 1,
+        height = 200,
+        _shape = _SkeletonShape.block;
+  const SanchariShimmerSkeleton.list({super.key, this.count = 3})
+      : height = 64,
+        _shape = _SkeletonShape.block;
+
+  /// Trip-card shaped placeholders (Home, Explore, Wishlist).
+  const SanchariShimmerSkeleton.tripCards({super.key, this.count = 2})
+      : height = 0,
+        _shape = _SkeletonShape.tripCard;
+
+  /// List-row placeholders (Notifications).
+  const SanchariShimmerSkeleton.tiles({super.key, this.count = 6})
+      : height = 0,
+        _shape = _SkeletonShape.tile;
+
+  /// Trip detail placeholder.
+  const SanchariShimmerSkeleton.detail({super.key})
+      : count = 1,
+        height = 0,
+        _shape = _SkeletonShape.detail;
+
+  /// Profile placeholder.
+  const SanchariShimmerSkeleton.profile({super.key})
+      : count = 1,
+        height = 0,
+        _shape = _SkeletonShape.profile;
 
   final int count;
   final double height;
+  final _SkeletonShape _shape;
 
-  @override
-  State<SanchariShimmerSkeleton> createState() => _ShimmerState();
-}
-
-class _ShimmerState extends State<SanchariShimmerSkeleton> with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(vsync: this, duration: AppMotion.shimmer, lowerBound: 0.4);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _controller
-        ..stop()
-        ..value = 1;
-    } else if (!_controller.isAnimating) {
-      _controller.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  Widget _content() => switch (_shape) {
+        _SkeletonShape.block => Column(
+            spacing: AppSpacing.sm,
+            children: [
+              for (var i = 0; i < count; i++)
+                SanchariSkeletonBox(height: height, radius: AppRadius.md),
+            ],
+          ),
+        _SkeletonShape.tripCard => Column(
+            children: [
+              for (var i = 0; i < count; i++) const SanchariTripCardSkeleton(),
+            ],
+          ),
+        _SkeletonShape.tile => Column(
+            children: [
+              for (var i = 0; i < count; i++) const SanchariTileSkeleton(),
+            ],
+          ),
+        _SkeletonShape.detail => const SanchariDetailSkeleton(),
+        _SkeletonShape.profile => const SanchariProfileSkeleton(),
+      };
 
   @override
   Widget build(BuildContext context) => Semantics(
         label: 'Loading content',
-        child: FadeTransition(
-          opacity: _controller,
-          child: Column(
-            spacing: AppSpacing.sm,
-            children: [
-              for (var i = 0; i < widget.count; i++)
-                Container(
-                  height: widget.height,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                ),
-            ],
-          ),
+        excludeSemantics: true,
+        child: SingleChildScrollView(
+          primary: false,
+          physics: const NeverScrollableScrollPhysics(),
+          child: SanchariShimmer(child: _content()),
         ),
       );
 }

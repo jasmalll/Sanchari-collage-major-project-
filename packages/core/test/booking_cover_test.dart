@@ -53,20 +53,52 @@ void main() {
     expect(item.coverImageUrl, 'https://cdn.test/trip-images/first.jpg');
   });
 
-  test('prefers a direct image_url over storage_path', () {
+  test('a storage_path that is already a full url is used as is', () {
     final item = BookingSummaryItem.fromJson(
+      booking({
+        'trip_images': [
+          {'storage_path': 'https://img.test/a.jpg', 'is_cover': true},
+        ],
+      }),
+      imageUrl: publicUrl,
+    );
+    expect(item.coverImageUrl, 'https://img.test/a.jpg');
+  });
+
+  test('storage_path wins; legacy image_url is only a fallback', () {
+    final both = BookingSummaryItem.fromJson(
       booking({
         'trip_images': [
           {
             'storage_path': 'a.jpg',
-            'image_url': 'https://img.test/a.jpg',
+            'image_url': 'https://img.test/legacy.jpg',
             'is_cover': true,
           },
         ],
       }),
       imageUrl: publicUrl,
     );
-    expect(item.coverImageUrl, 'https://img.test/a.jpg');
+    expect(both.coverImageUrl, 'https://cdn.test/trip-images/a.jpg');
+    final legacyOnly = BookingSummaryItem.fromJson(
+      booking({
+        'trip_images': [
+          {'image_url': 'https://img.test/legacy.jpg', 'is_cover': true},
+        ],
+      }),
+    );
+    expect(legacyOnly.coverImageUrl, 'https://img.test/legacy.jpg');
+  });
+
+  test('blank storage_path gives null', () {
+    final item = BookingSummaryItem.fromJson(
+      booking({
+        'trip_images': [
+          {'storage_path': '  ', 'is_cover': true},
+        ],
+      }),
+      imageUrl: publicUrl,
+    );
+    expect(item.coverImageUrl, isNull);
   });
 
   test('stays null without a url builder or when the embed is an object', () {

@@ -5,6 +5,7 @@ import 'package:sanchari_core/sanchari_core.dart';
 import 'package:sanchari_ui/sanchari_ui.dart';
 
 import '../router/routes.dart';
+import '../widgets/async_states.dart';
 import '../widgets/trip_card.dart';
 
 class WishlistScreen extends ConsumerWidget {
@@ -12,15 +13,19 @@ class WishlistScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
     final saved = ref.watch(myWishlistProvider);
     final ids = ref.watch(wishlistedTripIdsProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Wishlist')),
       body: saved.when(
         skipLoadingOnReload: true,
-        loading: () => const SanchariShimmerSkeleton.list(),
-        error: (_, _) => SanchariErrorState(
-          message: 'Could not load your wishlist.',
+        loading: () => const ContentColumn(
+          child: Padding(padding: EdgeInsets.all(AppSpacing.md), child: SanchariShimmerSkeleton.tripCards()),
+        ),
+        error: (e, _) => LoadFailure(
+          error: e,
+          fallback: 'Could not load your wishlist.',
           onRetry: () {
             ref.invalidate(wishlistProvider);
             ref.invalidate(myWishlistProvider);
@@ -37,9 +42,26 @@ class WishlistScreen extends ConsumerWidget {
               onAction: () => context.go(Routes.explore),
             );
           }
-          return ListView(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            children: [for (final t in visible) TripCard(t)],
+          return ContentColumn(
+            child: RefreshIndicator(
+              onRefresh: () => ref.refresh(myWishlistProvider.future),
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(AppSpacing.md),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: Text(
+                      '${visible.length} saved ${visible.length == 1 ? 'trip' : 'trips'}',
+                      style: AppTypography.tabular(theme.textTheme.bodySmall)
+                          .copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ),
+                  for (final (i, t) in visible.indexed)
+                    SanchariFadeSlideIn(key: ValueKey(t.id), index: i, child: TripCard(t)),
+                ],
+              ),
+            ),
           );
         },
       ),

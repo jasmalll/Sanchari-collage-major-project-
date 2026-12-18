@@ -281,7 +281,7 @@ void main() {
 
     testWidgets('falls back when the cover fails to load', (tester) async {
       final data = bundle(images: [
-        {'storage_path': 'x.jpg', 'image_url': 'https://example.invalid/x.jpg', 'is_cover': true},
+        {'storage_path': 'https://example.invalid/x.jpg', 'is_cover': true},
       ]);
       expect(data.tripCoverUrl, 'https://example.invalid/x.jpg');
       await open(tester, data);

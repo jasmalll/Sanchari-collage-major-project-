@@ -41,6 +41,42 @@ class TripSearchFilter {
       minPrice: minPrice,
       maxPrice: maxPrice,
       sort: sort);
+
+  TripSearchFilter withSort(TripSortOption value) => TripSearchFilter(
+      query: query,
+      destination: destination,
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      sort: value);
+
+  TripSearchFilter withDestination(String value) => TripSearchFilter(
+      query: query,
+      destination: value,
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      sort: sort);
+
+  /// Pass null to clear the minimum price.
+  TripSearchFilter withMinPrice(double? value) => TripSearchFilter(
+      query: query,
+      destination: destination,
+      minPrice: value,
+      maxPrice: maxPrice,
+      sort: sort);
+
+  /// Pass null to clear the maximum price.
+  TripSearchFilter withMaxPrice(double? value) => TripSearchFilter(
+      query: query,
+      destination: destination,
+      minPrice: minPrice,
+      maxPrice: value,
+      sort: sort);
+
+  /// Destination and price bounds (not the search text or sort).
+  int get activeCount =>
+      (destination.isNotEmpty ? 1 : 0) +
+      (minPrice != null ? 1 : 0) +
+      (maxPrice != null ? 1 : 0);
 }
 
 final tripFilterProvider =

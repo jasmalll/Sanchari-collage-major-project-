@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/models.dart';
+import 'trip_cover.dart';
 
 enum TripSortOption {
   newest('created_at', false),
@@ -21,8 +22,11 @@ class TripRepository {
   TripRepository(this._client);
   final SupabaseClient _client;
 
+  /// Public URL for a `trip_images.storage_path` in the `trip-images` bucket.
+  /// A path that is already a full URL is returned as is.
   String imageUrl(String path) =>
-      _client.storage.from('trip-images').getPublicUrl(path);
+      resolveStorageUrl(path, _client.storage.from('trip-images').getPublicUrl) ??
+      '';
 
   /// Price filters and sorting use trips.base_price, not departure overrides.
   Future<List<Trip>> searchTrips({

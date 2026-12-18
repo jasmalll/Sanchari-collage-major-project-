@@ -56,6 +56,9 @@ class _PreviewState extends ConsumerState<SanchariPreviewScreen> {
         const SanchariOfflineBanner(isOffline: true),
         const SanchariShimmerSkeleton.card(),
         const SanchariShimmerSkeleton.list(),
+        const SanchariShimmerSkeleton.tripCards(count: 1),
+        const SanchariShimmerSkeleton.tiles(count: 3),
+        SanchariCountUpText(value: 12500, format: formatInr, style: Theme.of(context).textTheme.headlineSmall),
         const SanchariEmptyState(icon: Icons.luggage, title: 'No trips yet', subtitle: 'Sample empty state.'),
         SanchariErrorState(message: 'Sample error.', onRetry: () => SanchariToast.info(context, 'Retrying')),
       ];

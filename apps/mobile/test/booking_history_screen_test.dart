@@ -58,7 +58,7 @@ void main() {
         'title': 'Hampi',
         'destination': 'Hampi',
         'trip_images': [
-          {'image_url': 'https://example.invalid/c.jpg', 'is_cover': true},
+          {'storage_path': 'https://example.invalid/c.jpg', 'is_cover': true},
         ],
       },
     });

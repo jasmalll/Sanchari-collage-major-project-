@@ -8,7 +8,8 @@ abstract final class AppColors {
   static const primary = Color(0xFF0B1F3A), primaryDark = Color(0xFF3B9EFF);
   static const secondary = Color(0xFF3B9EFF), secondaryDark = Color(0xFF3B9EFF);
   static const text = Color(0xFF14243A), textDark = Color(0xFFF8FAFC);
-  static const muted = Color(0xFF718096), mutedDark = Color(0xFFCBD5E1);
+  /// Secondary text: at least 4.5:1 on white and on the card tint.
+  static const muted = Color(0xFF5B6B82), mutedDark = Color(0xFFCBD5E1);
   static const border = Color(0xFFE3ECF8), borderDark = Color(0xFF223458);
   /// Input outline: needs 3:1 against the surface, unlike decorative borders.
   static const outline = Color(0xFF6B7C9E);
@@ -16,6 +17,12 @@ abstract final class AppColors {
   static const warning = Color(0xFF92400E), warningDark = Color(0xFFFCD34D);
   static const error = Color(0xFFB91C1C), errorDark = Color(0xFFFCA5A5);
   static const info = Color(0xFF1D4ED8), infoDark = Color(0xFF93C5FD);
+
+  /// Skeleton placeholders: a base tone and a lighter sweep, tuned per mode so
+  /// dark screens never flash white while loading.
+  static const skeleton = Color(0xFFE8EEF7), skeletonDark = Color(0xFF1A2B4F);
+  static const skeletonHighlight = Color(0xFFF6F9FD),
+      skeletonHighlightDark = Color(0xFF263B66);
 }
 
 abstract final class AppTypography {
@@ -55,5 +62,8 @@ abstract final class AppMotion {
   static const fast = Duration(milliseconds: 120);
   static const normal = Duration(milliseconds: 200);
   static const shimmer = Duration(milliseconds: 1200);
+  static const entrance = Duration(milliseconds: 320);
+  static const stagger = Duration(milliseconds: 45);
+  static const countUp = Duration(milliseconds: 700);
   static const Curve curve = Curves.easeOutCubic;
 }
